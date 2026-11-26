@@ -124,7 +124,7 @@
   #tip .glyph, #selection-card .glyph { font-size: 30px; line-height: 1.3; text-align: center; }
   #tip .combo { margin-top: 4px; color: var(--found); font-weight: 600; }
   #tip .sum { font-variant-numeric: tabular-nums; margin-top: 4px; word-break: break-word; }
-  #matches { position: absolute; top: 48px; right: 8px; width: min(340px, calc(100% - 24px)); max-height: calc(100% - 56px);
+  #matches { position: absolute; top: calc(var(--bar, 40px) + 8px); right: 8px; width: min(340px, calc(100% - 24px)); max-height: calc(100% - var(--bar, 40px) - 16px);
              overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
              box-shadow: 0 4px 16px rgba(0,0,0,0.10); padding: 10px 12px; font-size: 13px; display: none; }
   #matches .top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
@@ -271,7 +271,21 @@
   #view-normal svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
   #view-normal[aria-pressed="true"] { border-color: var(--surah); background: color-mix(in srgb, var(--surah) 12%, var(--page)); }
   /* Summary: opens only from its button at the top right, which counts the matches and pulses when new ones come. */
-  .summary-toggle { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
+  .summary-bar { position: absolute; top: 8px; right: 8px; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; justify-content: flex-end;
+                 align-items: center; gap: 6px; }
+  .summary-bar[hidden] { display: none; }
+  .summary-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .summary-bar .combo-tab { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border);
+                            border-radius: 999px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .summary-bar .combo-tab a { padding: 5px 12px; font-weight: 700; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .summary-bar .combo-tab a:hover { color: var(--found); }
+  .summary-bar .combo-tab.on { border-color: var(--found); }
+  .summary-bar .combo-tab.on a { color: var(--found); }
+  .summary-bar .search-tab a { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .summary-bar .combo-x { border: 0; border-left: 1px solid var(--border); border-radius: 0; padding: 4px 9px; background: none; color: var(--muted); }
+  .summary-bar .combo-x:hover { color: var(--found); background: none; }
+  #matches .combos { display: none; }   /* the combinations sit in the bar above the summary */
+  .summary-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
                     background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.10); font-weight: 600; }
   .summary-toggle[hidden] { display: none; }
   .summary-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -309,7 +323,7 @@
   .wave-tools .pair { display: inline-flex; }
   .wave-tools .pair button:first-child { border-radius: 6px 0 0 6px; }
   .wave-tools .pair button + button { border-radius: 0 6px 6px 0; margin-left: -1px; }
-  .plot.wave-on #matches { max-height: calc(100% - 112px); }
+  .plot.wave-on #matches { max-height: calc(100% - var(--bar, 40px) - 80px); }
   @media (max-width: 1000px) { .wave-nav { max-width: calc(100% - 20px); bottom: 58px; } }
   @media (max-width: 760px) { .wave-nav .wave-hint { display: none; } }
   @media (max-width: 480px) {
@@ -450,7 +464,7 @@
   <section id="stage" aria-label="Interactive comparison tree">
     <div class="stage-toolbar"><div><strong id="filter-summary" role="status"></strong><small>Item digit above, count weight below; L4 letters show their weight only. Scroll to zoom; drag to pan.</small></div>
       <div class="actions"><button type="button" id="fit">Fit view</button></div></div>
-    <div class="plot"><svg id="flower" aria-label="Center, Subjects, statements, words and letters"></svg><aside id="matches" aria-label="Matching occurrences"></aside><button type="button" id="summary-toggle" class="summary-toggle" aria-controls="matches" aria-expanded="false" hidden>Summary</button></div>
+    <div class="plot"><svg id="flower" aria-label="Center, Subjects, statements, words and letters"></svg><aside id="matches" aria-label="Matching occurrences"></aside><div id="summary-bar" class="summary-bar" hidden><span id="summary-chips" class="summary-chips" role="group" aria-label="Combinations and search"></span><button type="button" id="summary-toggle" class="summary-toggle" aria-controls="matches" aria-expanded="false" hidden>Summary</button></div></div>
     <div class="status-bar"><span id="notice" role="status"></span><span>Open: <b id="path"></b></span> · <span>Manual selection: <b id="selection">all Subjects</b></span></div>
   </section>
 </main>
@@ -1471,13 +1485,20 @@ const summaryLangHtml = () => `<div><span class="lang-label">Summary in</span><s
   `<button type="button" data-summary-lang="${k}" aria-pressed="${k === summaryLang}">${name}</button>`).join("")}</span></div>`;
 // A chip's tooltip: where it is, its numbers, and its text in the summary language.
 const chipTitle = d => esc(`${locationOf(d)} · ${comboText(d)} — ${summaryText(d)}`);
-// The summary never opens by itself: its button at the top right of the plot says how many matches there are, pulses
-// when new ones arrive, and opens or closes it. With nothing to sum up, the button goes.
+// The summary never opens by itself. A bar at the top right of the plot keeps every open combination in view (A, B, C …:
+// a click makes one current, its × removes it) and the search (its × clears it), and ends with the Summary button, which
+// says how many matches there are, pulses when new ones arrive, and opens or closes the summary below the bar. With
+// nothing to sum up, the bar goes.
 let summaryOpen = false, summaryLast = "";
 function summaryButton(count = null, what = "") {
-  const button = $("summary-toggle");
-  button.hidden = count === null;
+  const button = $("summary-toggle"), bar = $("summary-bar");
+  button.hidden = bar.hidden = count === null;
   if (count === null) { summaryOpen = false; summaryLast = ""; button.setAttribute("aria-expanded", "false"); return; }
+  const current = combos[combos.length - 1];
+  $("summary-chips").innerHTML = (search ? `<span class="combo-tab search-tab on"><a href="#" data-open-search title="${esc(`${SEARCH_NAME[search.kind]} search ${search.label}: click to see its summary`)}">${esc(SEARCH_NAME[search.kind])} <bdi>${esc(search.label)}</bdi></a><button type="button" class="combo-x" data-clear-search title="Clear the search" aria-label="Clear the search">×</button></span>` : "")
+    + [...combos].sort((a, b) => a.key.length - b.key.length || (a.key < b.key ? -1 : 1))   // always A, B, C … in order
+      .map(c => `<span class="combo-tab${c === current && !search ? " on" : ""}"><a href="#" data-combo="${c.key}" title="${esc(`Combination ${c.key}: ${stepText(c)}. Click to make it the current one.`)}">${c.key}</a><button type="button" class="combo-x" data-remove="${c.key}" title="Remove combination ${c.key}" aria-label="Remove combination ${c.key}">×</button></span>`).join("");
+  panel.style.setProperty?.("--bar", `${(bar.offsetHeight || 32) + 8}px`);   // the summary opens just below the bar
   button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>${summaryOpen ? "Hide summary" : "Summary"} <span class="count">${count.toLocaleString()}</span>`;
   button.title = summaryOpen ? "Hide the summary" : `Show the summary of ${what}: every match, its numbers and its text`;
   button.setAttribute("aria-expanded", String(summaryOpen));
@@ -1490,6 +1511,14 @@ function summaryButton(count = null, what = "") {
   summaryLast = key;
 }
 $("summary-toggle").addEventListener("click", () => { summaryOpen = !summaryOpen; showPanel(); });
+$("summary-chips").addEventListener("click", e => {
+  if (e.preventDefault) e.preventDefault();
+  const remove = e.target.closest?.("[data-remove]"), tab = e.target.closest?.("[data-combo]");
+  if (e.target.closest?.("[data-clear-search]")) { search = null; showPanel(); render(); }
+  else if (e.target.closest?.("[data-open-search]")) { summaryOpen = true; showPanel(); }
+  else if (remove) { removeCombo(remove.dataset.remove); render(); }
+  else if (tab) { focusCombo(tab.dataset.combo); render(); }
+});
 function showPanel() {
   if (search) { showSearch(); return; }
   if (!combos.length) { panel.style.display = "none"; summaryButton(); return; }
