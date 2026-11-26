@@ -124,7 +124,7 @@
   #tip .glyph, #selection-card .glyph { font-size: 30px; line-height: 1.3; text-align: center; }
   #tip .combo { margin-top: 4px; color: var(--found); font-weight: 600; }
   #tip .sum { font-variant-numeric: tabular-nums; margin-top: 4px; word-break: break-word; }
-  #matches { position: absolute; top: 8px; right: 8px; width: min(340px, calc(100% - 24px)); max-height: calc(100% - 16px);
+  #matches { position: absolute; top: 48px; right: 8px; width: min(340px, calc(100% - 24px)); max-height: calc(100% - 56px);
              overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
              box-shadow: 0 4px 16px rgba(0,0,0,0.10); padding: 10px 12px; font-size: 13px; display: none; }
   #matches .top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
@@ -250,6 +250,68 @@
   .gif-actions [data-gif="close"] { margin-left: auto; }
   .gif-dialog .hint { margin: 10px 0 0; }
   .gif-status { min-height: 1.4em; margin: 6px 0 0; font-size: 12px; font-weight: 600; }
+  /* Record: a split button like Screenshot; its menu picks the length and the format. */
+  .split > #gif { border-radius: 6px 0 0 6px; }
+  #record-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; width: 310px; display: flex; flex-direction: column; gap: 2px;
+                 padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+  #record-menu[hidden] { display: none; }
+  #record-menu .group-label { margin: 6px 6px 2px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  #record-menu .choices { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px; }
+  #record-menu .choices button { padding: 5px 9px; }
+  #record-menu .choices button[aria-pressed="true"] { border-color: var(--surah); background: color-mix(in srgb, var(--surah) 14%, var(--page)); font-weight: 600; }
+  #record-menu .hint { margin: 8px 6px 4px; }
+  /* Views: Normal, 3D and Wave side by side as one switch; the pressed one is on. */
+  .view-switch { display: inline-flex; }
+  .view-switch > button { border-radius: 0; }
+  .view-switch > button:first-child { border-radius: 6px 0 0 6px; }
+  .view-switch > button:last-child { border-radius: 0 6px 6px 0; }
+  .view-switch > button + button { margin-left: -1px; }
+  .view-switch > button[aria-pressed="true"] { position: relative; z-index: 1; }
+  #view-normal { display: inline-flex; align-items: center; gap: 6px; }
+  #view-normal svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+  #view-normal[aria-pressed="true"] { border-color: var(--surah); background: color-mix(in srgb, var(--surah) 12%, var(--page)); }
+  /* Summary: opens only from its button at the top right, which counts the matches and pulses when new ones come. */
+  .summary-toggle { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
+                    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.10); font-weight: 600; }
+  .summary-toggle[hidden] { display: none; }
+  .summary-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .summary-toggle .count { min-width: 1.8em; padding: 1px 7px; border-radius: 999px; background: var(--found); color: #fff; font-size: 12px;
+                           font-variant-numeric: tabular-nums; text-align: center; }
+  .summary-toggle[aria-expanded="true"] { border-color: var(--found); }
+  .summary-toggle.fresh { animation: summary-fresh 0.7s ease-in-out 3; }
+  @keyframes summary-fresh { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--found) 35%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .summary-toggle.fresh { animation: none; } }
+  /* Wave view: its button, and the layer path (Back) and band names drawn over it. */
+  #wave-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  #wave-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #wave-toggle[aria-pressed="true"] { border-color: var(--surah); background: color-mix(in srgb, var(--surah) 12%, var(--page)); }
+  .wave-nav { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 330px); display: flex; flex-wrap: wrap; align-items: center;
+              gap: 6px 10px; padding: 6px 8px; border: 1px solid rgba(95, 230, 238, 0.28); border-radius: 8px;
+              background: rgba(5, 15, 20, 0.84); color: #dff7f9; font-size: 12px; }
+  .wave-nav button { color: inherit; background: transparent; border: 1px solid rgba(95, 230, 238, 0.32); padding: 3px 9px; }
+  .wave-nav button:hover:not(:disabled) { background: rgba(95, 230, 238, 0.16); }
+  .wave-nav button:disabled:hover { background: transparent; }
+  .wave-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin: 0; padding: 0; list-style: none; }
+  .wave-crumbs li { display: inline-flex; align-items: center; gap: 4px; }
+  .wave-crumbs li + li::before { content: "›"; color: #7fb3b9; }
+  .wave-crumbs button { border-color: transparent; color: var(--wc, #dff7f9); font-variant-numeric: tabular-nums; }
+  .wave-crumbs button[aria-current] { border-color: currentColor; font-weight: 700; }
+  .wave-nav .wave-hint { color: #8fbfc5; }
+  .wave-band { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; font-weight: 700; color: var(--wc);
+               text-shadow: 0 0 4px #050f14, 0 0 8px #050f14; }
+  .wave-tools { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+                border: 1px solid rgba(95, 230, 238, 0.28); border-radius: 8px; background: rgba(5, 15, 20, 0.84); color: #dff7f9; font-size: 12px; }
+  .wave-tools button { color: inherit; background: transparent; border: 1px solid rgba(95, 230, 238, 0.32); padding: 3px 9px;
+                       touch-action: none; user-select: none; -webkit-user-select: none; }
+  .wave-tools button:hover { background: rgba(95, 230, 238, 0.16); }
+  .wave-tools button[aria-pressed="true"] { background: rgba(95, 230, 238, 0.26); border-color: #5fe6ee; font-weight: 700; }
+  .wave-tools .zoom { min-width: 32px; padding: 1px 8px; font-size: 17px; line-height: 1.2; font-weight: 700; }
+  .wave-tools .pair { display: inline-flex; }
+  .wave-tools .pair button:first-child { border-radius: 6px 0 0 6px; }
+  .wave-tools .pair button + button { border-radius: 0 6px 6px 0; margin-left: -1px; }
+  .plot.wave-on #matches { max-height: calc(100% - 112px); }
+  @media (max-width: 1000px) { .wave-nav { max-width: calc(100% - 20px); bottom: 58px; } }
+  @media (max-width: 760px) { .wave-nav .wave-hint { display: none; } }
   @media (max-width: 480px) {
     .gif-dialog { padding: 14px; }
     .gif-actions button { flex: 1 1 100%; }
@@ -287,8 +349,16 @@
         <p class="hint">Excel, CSV and Text hold every location. Word and PDF list the first 2,000 of each combination or search.</p>
       </div>
     </div>
-    <button type="button" id="view3d-toggle" aria-pressed="false" title="Show the tree in 3D: drag to turn it, scroll to zoom, click a node to open it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>3D view</button>
-    <button type="button" id="gif" title="Record the view for 5 seconds as an animated GIF: click, highlight, zoom or turn it while it records"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg><span class="gif-label">Record GIF</span></button>
+    <div class="view-switch" role="group" aria-label="View">
+      <button type="button" id="view-normal" aria-pressed="true" title="The normal view: the flat flower of every level"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="4.5" cy="12" r="2"/><circle cx="19.5" cy="12" r="2"/></svg>Normal view</button>
+      <button type="button" id="view3d-toggle" aria-pressed="false" title="Show the tree in 3D: drag to turn it, scroll to zoom, click a node to open it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>3D view</button>
+      <button type="button" id="wave-toggle" aria-pressed="false" title="Show the tree as waves in 3D: each layer you open rolls out in front of the one before; Back (or Backspace) folds it in again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1.5"/><path d="M2 13c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1.5"/><path d="M2 19c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5-1.5"/></svg>Wave view</button>
+    </div>
+    <div class="split" id="record-group">
+      <button type="button" id="gif" title="Record the view as an HD video (or a GIF) while you click, highlight, zoom or turn it; click again to stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></svg><span class="gif-label">Record video</span></button>
+      <button type="button" id="record-menu-button" class="caret" aria-label="Recording options: length and format" aria-haspopup="true" aria-expanded="false">▾</button>
+      <div id="record-menu" role="group" aria-label="Recording options" hidden></div>
+    </div>
     <button type="button" class="icon" id="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button type="button" class="icon" id="redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
     <button type="button" id="collapse-all">Collapse all</button>
@@ -380,7 +450,7 @@
   <section id="stage" aria-label="Interactive comparison tree">
     <div class="stage-toolbar"><div><strong id="filter-summary" role="status"></strong><small>Item digit above, count weight below; L4 letters show their weight only. Scroll to zoom; drag to pan.</small></div>
       <div class="actions"><button type="button" id="fit">Fit view</button></div></div>
-    <div class="plot"><svg id="flower" aria-label="Center, Subjects, statements, words and letters"></svg><aside id="matches" aria-label="Matching occurrences"></aside></div>
+    <div class="plot"><svg id="flower" aria-label="Center, Subjects, statements, words and letters"></svg><aside id="matches" aria-label="Matching occurrences"></aside><button type="button" id="summary-toggle" class="summary-toggle" aria-controls="matches" aria-expanded="false" hidden>Summary</button></div>
     <div class="status-bar"><span id="notice" role="status"></span><span>Open: <b id="path"></b></span> · <span>Manual selection: <b id="selection">all Subjects</b></span></div>
   </section>
 </main>
@@ -1263,6 +1333,7 @@ function render() {
   lastRender = Date.now();
   record();
   if (view3d.on) view3d.update(nodes);
+  if (viewWave.on) viewWave.update();
 }
 
 // Back to the normal view: no comparison, search or highlights, and everything closed, as when the page loads.
@@ -1400,9 +1471,28 @@ const summaryLangHtml = () => `<div><span class="lang-label">Summary in</span><s
   `<button type="button" data-summary-lang="${k}" aria-pressed="${k === summaryLang}">${name}</button>`).join("")}</span></div>`;
 // A chip's tooltip: where it is, its numbers, and its text in the summary language.
 const chipTitle = d => esc(`${locationOf(d)} · ${comboText(d)} — ${summaryText(d)}`);
+// The summary never opens by itself: its button at the top right of the plot says how many matches there are, pulses
+// when new ones arrive, and opens or closes it. With nothing to sum up, the button goes.
+let summaryOpen = false, summaryLast = "";
+function summaryButton(count = null, what = "") {
+  const button = $("summary-toggle");
+  button.hidden = count === null;
+  if (count === null) { summaryOpen = false; summaryLast = ""; button.setAttribute("aria-expanded", "false"); return; }
+  button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>${summaryOpen ? "Hide summary" : "Summary"} <span class="count">${count.toLocaleString()}</span>`;
+  button.title = summaryOpen ? "Hide the summary" : `Show the summary of ${what}: every match, its numbers and its text`;
+  button.setAttribute("aria-expanded", String(summaryOpen));
+  const key = `${what}:${count}`;
+  if (key !== summaryLast && !summaryOpen && button.classList) {
+    button.classList.remove("fresh");
+    void button.offsetWidth;   // restarts the pulse
+    button.classList.add("fresh");
+  }
+  summaryLast = key;
+}
+$("summary-toggle").addEventListener("click", () => { summaryOpen = !summaryOpen; showPanel(); });
 function showPanel() {
   if (search) { showSearch(); return; }
-  if (!combos.length) { panel.style.display = "none"; return; }
+  if (!combos.length) { panel.style.display = "none"; summaryButton(); return; }
   const current = combos[combos.length - 1], kind = CRIT_KINDS[crit.depth - 1];
   let html = `<div class="top"><div><b>Combination ${current.key}</b>${combos.length > 1 ? ` · ${combos.length} open` : ""}<br>${matchCountText()}</div>
     <button class="x" type="button" title="Close">×</button></div>`;
@@ -1421,7 +1511,8 @@ function showPanel() {
     html += `<div class="chips">${matchDeep.map(s => `<a href="#" data-id="${s.id}" title="${esc(subjectNameText(s))}">Subject ${s.label} · ${s.digit} / ${countWeight(s)} · ${s.children.length} statements<small>${subjectNameHtml(s)}</small></a>`).join("")}</div>`;
   } else html += chipList(matchDeep, d => `<a href="#" data-id="${d.id}" title="${chipTitle(d)}">${d.label} · ${d.digit}${hasCount(d) ? ` / ${countWeight(d)}` : ""}</a>`);
   panel.innerHTML = html;
-  panel.style.display = "block";
+  panel.style.display = summaryOpen ? "block" : "none";
+  summaryButton(current.matchDeep.length, `combination ${current.key}`);
 }
 // The words like the compared word: its 100% matches (purple), the first 150 of them. A meaning is compared in the
 // selected language (Urdu, or else English); when the summary shows another language, the compared meaning is named.
@@ -1454,7 +1545,8 @@ function showSearch() {
     <div class="criteria-summary">In view: ${s.inView.length.toLocaleString()}${outside ? ` · ${outside.toLocaleString()} more outside the current Subject, Chapter or Encryption view (dashed below)` : ""}<br>By Chapter: ${[...chapters].sort((a, b) => a[0] - b[0]).map(([c, n]) => `${c}: ${n.toLocaleString()}`).join(" · ")}</div>
     <div class="hint">Every match in view is ringed; closed branches show the ring on their Subject or statement. Click a location to open it.</div>`
     + chipList(items, d => `<a href="#" data-id="${d.id}"${inView.has(d) ? "" : ' class="out"'} title="${esc(title(d, inView.has(d)))}">${d.label}</a>`);
-  panel.style.display = "block";
+  panel.style.display = summaryOpen ? "block" : "none";
+  summaryButton(items.length, "the search");
 }
 panel.addEventListener("click", e => {
   if (e.preventDefault) e.preventDefault();
@@ -1469,7 +1561,7 @@ panel.addEventListener("click", e => {
   if (remove) { removeCombo(remove.dataset.remove); render(); return; }
   if (tab) { focusCombo(tab.dataset.combo); render(); return; }
   if (e.target.closest(".x")) {
-    if (search) { search = null; showPanel(); render(); } else panel.style.display = "none";
+    if (search) { search = null; showPanel(); render(); } else { summaryOpen = false; showPanel(); }
     return;
   }
   const page = e.target.closest("[data-page]");
@@ -2071,7 +2163,9 @@ async function treePicture(time) {
     }
     ctx.fillStyle = color("--border");
     ctx.fillRect(0, top - 1, w, 1);
-    if (view3d.on) { ctx.translate(0, top); view3d.drawTo(ctx, w, h); } else ctx.drawImage(image, 0, top, w, h);
+    if (view3d.on) { ctx.translate(0, top); view3d.drawTo(ctx, w, h); }
+    else if (viewWave.on) { ctx.translate(0, top); viewWave.drawTo(ctx, w, h); }
+    else ctx.drawImage(image, 0, top, w, h);
     const blob = await new Promise(done => canvas.toBlob(done, "image/png"));
     if (!blob) throw new Error("the picture is too large for this browser");
     return blob;
@@ -3112,6 +3206,7 @@ async function setView3d(on) {
     button.setAttribute("aria-pressed", "false");
     return;
   }
+  if (viewWave.on) await setWaveView(false);   // one 3D picture at a time
   button.disabled = true;   // three.js loads on the first click; a second click must not start it twice
   setNotice("Opening the 3D view…");
   try {
@@ -3126,7 +3221,15 @@ async function setView3d(on) {
     button.disabled = false;
   }
 }
-$("view3d-toggle").addEventListener("click", () => setView3d(!view3d.on));
+$("view3d-toggle").addEventListener("click", () => setView3d(!view3d.on).then(syncViewButtons));
+// Normal view: back to the flower from the 3D or wave view. The view that is on has its button pressed.
+function syncViewButtons() { $("view-normal").setAttribute("aria-pressed", String(!view3d.on && !viewWave.on)); }
+$("view-normal").addEventListener("click", async () => {
+  if (view3d.on) await setView3d(false);
+  if (viewWave.on) await setWaveView(false);
+  syncViewButtons();
+  setNotice("Normal view.");
+});
 $("fit").addEventListener("click", () => { if (view3d.on) view3d.fit(); });
 
 // ---- GIF: a few seconds of the view as it moves, saved as an animated GIF -------------------------------------------
@@ -3163,7 +3266,7 @@ function gifName(time) {
 // its time for the clicks, zooms and animations being recorded. Each frame lasts until the next one was taken and the
 // GIF loops forever. onTick(secondsLeft, phase) reports "loading" (first use only, while gifenc downloads),
 // "recording" (once a second: 5, 4, … 1) and "encoding" (0, while the last frame is written).
-async function recordGif({ seconds = 5, maxWidth = 720, width, height, drawFrame, onTick } = {}) {
+async function recordGif({ seconds = 5, maxWidth = 720, width, height, drawFrame, onTick, shouldStop } = {}) {
   if (typeof drawFrame !== "function") throw new TypeError("recordGif needs a drawFrame function");
   if (!(width >= 1 && height >= 1)) throw new Error("there is nothing on screen to record");
   if (!(seconds > 0)) throw new RangeError("recordGif needs a positive number of seconds");
@@ -3178,7 +3281,8 @@ async function recordGif({ seconds = 5, maxWidth = 720, width, height, drawFrame
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new Error("this browser cannot draw the frames");
   const gif = GIFEncoder();
-  const start = performance.now(), stop = start + seconds * 1000;
+  const start = performance.now();
+  let stop = start + seconds * 1000;   // sooner when shouldStop() says so
   let held = null, last = null, shown = 0, failed = 0;
   // The frame held back lasts until `until`, in whole hundredths of a second counted from the start, so rounding never
   // adds up and the GIF lasts exactly as long as the recording. Frames are never disposed: the next one draws on top.
@@ -3194,6 +3298,7 @@ async function recordGif({ seconds = 5, maxWidth = 720, width, height, drawFrame
   const ticker = setInterval(countdown, 200);   // keeps counting even while frames are slow
   try {
     for (let t = start; !held || t < stop - GIF_LAST_MS; t = performance.now()) {
+      if (held && shouldStop?.()) { stop = t; break; }
       countdown();
       let pixels = null;
       try {
@@ -3318,30 +3423,33 @@ async function drawTreeFrame(ctx, w, h) {
   ctx.drawImage(gifTreeLast.picture, 0, 0, w, h);
 }
 
-// The finished GIF in a dialog: it plays there, with its size, and saves to Downloads or, where the browser can,
-// wherever the user picks. Esc or Close closes it and focus goes back where it was.
-function showGifDialog(blob, name) {
+// The finished recording in a dialog: it plays there, with its size, and saves to Downloads or, where the browser can,
+// wherever the user picks. Esc or Close closes it and focus goes back where it was. kind: "gif" or "video".
+function showRecordingDialog(blob, name, kind = "gif", meta = {}) {
+  const video = kind === "video", noun = video ? "video" : "GIF", Noun = video ? "Video" : "GIF";
+  const type = blob.type || (video ? "video/webm" : "image/gif"), ext = name.slice(name.lastIndexOf("."));
   const opener = document.activeElement, url = URL.createObjectURL(blob), id = `gif-dialog-${++gifDialogs}`;
   const canChoose = typeof window.showSaveFilePicker === "function";
   const dialog = document.createElement("dialog");
   dialog.className = "gif-dialog";
   dialog.setAttribute("aria-labelledby", `${id}-title`);
   dialog.setAttribute("aria-describedby", `${id}-meta`);
-  dialog.innerHTML = `<h2 id="${id}-title">Your GIF is ready</h2>
-    <img class="gif-preview" src="${url}" alt="The recorded animation of the tree">
-    <p class="gif-meta" id="${id}-meta"><span class="gif-file">${esc(name)}</span><span class="gif-dims"></span><b>${gifSize(blob.size)}</b></p>
+  dialog.innerHTML = `<h2 id="${id}-title">Your ${noun} is ready</h2>
+    ${video ? `<video class="gif-preview" src="${url}" controls autoplay muted loop playsinline aria-label="The recorded video of the tree"></video>`
+      : `<img class="gif-preview" src="${url}" alt="The recorded animation of the tree">`}
+    <p class="gif-meta" id="${id}-meta"><span class="gif-file">${esc(name)}</span><span class="gif-dims"></span>${meta.duration ? `<span>${meta.duration.toFixed(1)} s</span>` : ""}<b>${gifSize(blob.size)}</b></p>
     <div class="gif-actions">
       <button type="button" class="primary" data-gif="downloads" autofocus>Save to Downloads</button>
       <button type="button" data-gif="choose"${canChoose ? "" : " disabled"}>Choose where to save…</button>
       <button type="button" data-gif="close">Close</button>
     </div>
     <p class="hint">${canChoose ? "“Choose where to save” starts on the Desktop and remembers the folder you pick."
-      : "This browser saves GIFs to the Downloads folder. To save on the Desktop, use Chrome or Edge, or set the browser to ask where to save downloads."}
-      You can also right-click or long-press the picture to copy or share it.</p>
+      : `This browser saves ${noun}s to the Downloads folder. To save on the Desktop, use Chrome or Edge, or set the browser to ask where to save downloads.`}
+      ${video ? "It plays in any video player." : "You can also right-click or long-press the picture to copy or share it."}</p>
     <p class="gif-status" role="status"></p>`;
   const preview = dialog.querySelector(".gif-preview"), status = dialog.querySelector(".gif-status");
-  preview.addEventListener("load", () => {
-    dialog.querySelector(".gif-dims").textContent = `${preview.naturalWidth} × ${preview.naturalHeight} px`;
+  preview.addEventListener(video ? "loadedmetadata" : "load", () => {
+    dialog.querySelector(".gif-dims").textContent = video ? `${preview.videoWidth} × ${preview.videoHeight} px` : `${preview.naturalWidth} × ${preview.naturalHeight} px`;
   }, { once: true });
   const say = text => {
     status.textContent = text;
@@ -3353,6 +3461,7 @@ function showGifDialog(blob, name) {
   const finish = () => {
     if (closed) return;
     closed = true;
+    if (video) preview.pause();
     URL.revokeObjectURL(url);
     dialog.remove();
     if (opener && opener.isConnected && typeof opener.focus === "function") opener.focus();
@@ -3364,23 +3473,23 @@ function showGifDialog(blob, name) {
     if (action === "close") { dialog.close(); finish(); }
     else if (action === "downloads") {
       saveToDownloads(blob, name);
-      say(`GIF saved to your Downloads folder as “${name}”.`);
+      say(`${Noun} saved to your Downloads folder as “${name}”.`);
     } else if (action === "choose" && canChoose) {
       let file;
       try {   // straight from the click: the save window needs it
-        file = await window.showSaveFilePicker({ suggestedName: name, id: "qsa-gifs", startIn: "desktop",
-          types: [{ description: "GIF image", accept: { "image/gif": [".gif"] } }] });
+        file = await window.showSaveFilePicker({ suggestedName: name, id: video ? "qsa-videos" : "qsa-gifs", startIn: "desktop",
+          types: [{ description: video ? "Video" : "GIF image", accept: { [type]: [ext] } }] });
       } catch (err) {
-        say(err.name === "AbortError" ? "GIF not saved." : `The save window could not open: ${err.message}`);
+        say(err.name === "AbortError" ? `${Noun} not saved.` : `The save window could not open: ${err.message}`);
         return;
       }
       try {
         const out = await file.createWritable();
         await out.write(blob);
         await out.close();
-        say(`GIF saved as “${file.name}”.`);
+        say(`${Noun} saved as “${file.name}”.`);
       } catch (err) {
-        say(`The GIF could not be saved: ${err.message}`);
+        say(`The ${noun} could not be saved: ${err.message}`);
       }
     }
   });
@@ -3400,49 +3509,1345 @@ function showGifDialog(blob, name) {
   }
   return dialog;
 }
-// ---- GIF button: records the view for 5 seconds; whatever is clicked, highlighted, zoomed or turned meanwhile is in it
-// What the GIF records: the 2D tree. When the 3D view is showing, return its box and a drawFrame that draws its canvas
-// instead, e.g. (ctx, w, h) => { render3D(); ctx.drawImage(canvas3d, 0, 0, w, h); } (drawn in the same task as the
-// WebGL render, or with preserveDrawingBuffer: true). drawFrame is asked again for every frame, so switching between
-// 2D and 3D while recording is followed.
+// What is recorded: the 2D tree, or the 3D or wave view when one of them is showing. drawFrame(ctx, w, h) draws the
+// view into a w × h area; it is asked again for every frame, so switching views while recording is followed.
 const gifView = () => ({ box: svg.node().getBoundingClientRect(),
-  drawFrame: view3d.on ? (ctx, w, h) => view3d.drawTo(ctx, w, h) : drawTreeFrame });
-let gifRecording = false;
-async function recordViewGif() {
-  if (gifRecording) return;
-  gifRecording = true;
-  const button = $("gif"), label = button.querySelector(".gif-label"), plot = svg.node().parentNode;
-  const { box } = gifView(), name = gifName(new Date());
-  let started = false;
-  if (view3d.on) view3d.turn(true);   // the 3D tree makes one full turn while it records
-  button.classList.add("recording");
-  button.setAttribute("aria-disabled", "true");
-  plot.classList.add("gif-live");
+  drawFrame: view3d.on ? (ctx, w, h) => view3d.drawTo(ctx, w, h) : viewWave.on ? (ctx, w, h) => viewWave.drawTo(ctx, w, h) : drawTreeFrame });
+
+// ---- Record: the view as an HD video or a GIF, for as long as the user chooses --------------------------------------
+// The Record button records the view (flower, 3D or waves) while the user clicks, highlights, zooms or turns it, for
+// the length picked in its menu, or until it is clicked again. A video is the plot at the screen's own sharpness (at
+// most about 1920 × 1200 pixels), 30 frames a second at a high bitrate, as MP4 where the browser can write it (else
+// WebM), with the screenshot's caption above it (when, which view, what is compared or searched, the colour legend),
+// kept up to date, so it still makes sense when watched later. A GIF is small and loops but has only 256 colours.
+const RECORD_LENGTHS = [[5, "5 s"], [10, "10 s"], [15, "15 s"], [30, "30 s"], [60, "1 min"], [0, "Until I stop"]];
+const RECORD_FORMATS = [["video", "HD video"], ["gif", "GIF"]];
+const RECORD_MAX = 600;              // "Until I stop" ends by itself after 10 minutes
+const VIDEO_FPS = 30, VIDEO_BITRATE = 12e6, VIDEO_PIXELS = 1920 * 1200;
+const recordSettings = { seconds: 10, format: "video" };
+try {
+  const saved = JSON.parse(localStorage.getItem("qsa-record")) || {};
+  if (RECORD_LENGTHS.some(([n]) => n === saved.seconds)) recordSettings.seconds = saved.seconds;
+  if (RECORD_FORMATS.some(([f]) => f === saved.format)) recordSettings.format = saved.format;
+} catch { /* nothing saved, or no storage */ }
+const recordLabel = () => recordSettings.format === "gif" ? "Record GIF" : "Record video";
+const clockText = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const videoName = (t, ext) => `QSA video ${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())} at ${pad2(t.getHours())}.${pad2(t.getMinutes())}.${pad2(t.getSeconds())}.${ext}`;
+// The best video the browser can write: MP4 (H.264, plays everywhere) first, else WebM.
+function videoFormat() {
+  if (typeof MediaRecorder === "undefined" || typeof HTMLCanvasElement.prototype.captureStream !== "function") return null;
+  const found = [["video/mp4;codecs=avc1.640033", "mp4"], ["video/mp4;codecs=avc1.640032", "mp4"], ["video/mp4;codecs=avc1", "mp4"],
+    ["video/mp4", "mp4"], ["video/webm;codecs=vp9", "webm"], ["video/webm;codecs=vp8", "webm"], ["video/webm", "webm"]]
+    .find(([type]) => MediaRecorder.isTypeSupported(type));
+  return found ? { type: found[0], ext: found[1] } : null;
+}
+// The caption over a video, w CSS px wide: the screenshot's lines and its colour legend. Returns where each goes and
+// the height they take.
+function captionPlan(ctx, time, w) {
+  const font = (size, weight = 400) => `${weight} ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  const lines = [], legend = [];
+  let y = 26;
+  for (const line of captionLines(time)) {
+    ctx.font = line.title ? font(16, 700) : font(13);
+    for (const part of wrapText(ctx, line.text, w - 32)) { lines.push({ ...line, text: part, y }); y += line.title ? 24 : 19; }
+  }
+  ctx.font = font(12);
+  let x = 16;
+  y += 8;
+  for (const [label, v, filled] of CAPTION_LEGEND) {
+    const width = 18 + ctx.measureText(label).width;
+    if (x + width > w - 16) { x = 16; y += 20; }
+    legend.push({ label, v, filled, x, y });
+    x += width + 18;
+  }
+  return { lines, legend, height: y + 16, font };
+}
+function drawCaption(ctx, time, w, height) {
+  const theme = getComputedStyle(document.documentElement), color = v => theme.getPropertyValue(v).trim();
+  const plan = captionPlan(ctx, time, w);
+  ctx.save();
+  ctx.fillStyle = color("--surface");
+  ctx.fillRect(0, 0, w, height);
+  ctx.beginPath();
+  ctx.rect(0, 0, w, height - 1);
+  ctx.clip();
+  for (const line of plan.lines) {
+    ctx.font = line.title ? plan.font(16, 700) : plan.font(13);
+    ctx.fillStyle = color(line.color || (line.title ? "--ink" : "--ink-2"));
+    ctx.fillText(line.text, 16, line.y);
+  }
+  ctx.font = plan.font(12);
+  for (const item of plan.legend) {
+    ctx.beginPath();
+    ctx.arc(item.x + 6, item.y - 4, 5, 0, 2 * Math.PI);
+    ctx.fillStyle = item.filled ? color(item.v) : color("--surface");
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = color(item.v);
+    ctx.stroke();
+    ctx.fillStyle = color("--ink-2");
+    ctx.fillText(item.label, item.x + 18, item.y);
+  }
+  ctx.restore();
+  ctx.fillStyle = color("--border");
+  ctx.fillRect(0, height - 1, w, 1);
+}
+// Records the view as a video for `seconds`, or until shouldStop() says so. Frames are drawn up to 30 times a second
+// into a canvas whose stream the browser's encoder writes; a slow frame (a very big tree) just lasts longer.
+async function recordVideo({ seconds, shouldStop, onStart }) {
+  const format = videoFormat();
+  if (!format) throw new Error("this browser cannot record video; choose GIF in the Record menu");
+  const time = new Date(), box = gifView().box, w = Math.max(1, Math.round(box.width)), h = Math.max(1, Math.round(box.height));
+  // Room for the caption as it is now and two more lines, should more be compared while recording.
+  const top = captionPlan(document.createElement("canvas").getContext("2d"), time, w).height + 38;
+  const scale = Math.min(Math.max(1, Math.min(2, window.devicePixelRatio || 1)), Math.sqrt(VIDEO_PIXELS / (w * (h + top))));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(2, 2 * Math.round(w * scale / 2));   // even sides, as video encoders need
+  canvas.height = Math.max(2, 2 * Math.round((h + top) * scale / 2));
+  const ctx = canvas.getContext("2d"), k = canvas.width / w, captionPx = Math.round(top * k), viewPx = canvas.height - captionPx;
+  const frame = async () => {
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    drawCaption(ctx, time, w, top);
+    ctx.setTransform(1, 0, 0, 1, 0, captionPx);
+    await gifView().drawFrame(ctx, canvas.width, viewPx);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  };
+  await frame();   // the first picture is ready before recording starts
+  const stream = canvas.captureStream(VIDEO_FPS);
+  const recorder = new MediaRecorder(stream, { mimeType: format.type, videoBitsPerSecond: VIDEO_BITRATE });
+  const chunks = [];
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const ended = new Promise((done, fail) => {
+    recorder.onstop = done;
+    recorder.onerror = e => fail(e.error || new Error("the browser stopped recording"));
+  });
+  recorder.start(1000);
+  const start = performance.now();
+  onStart?.();
+  let failed = 0;
   try {
-    const blob = await recordGif({ seconds: 5, width: box.width, height: box.height,
-      drawFrame: (ctx, w, h) => gifView().drawFrame(ctx, w, h),
-      onTick: (left, phase) => {
-        if (phase === "recording" && !started) {
-          started = true;
-          setNotice("Recording the view for 5 seconds: click, highlight or zoom now.");
-        }
-        label.textContent = phase === "recording" ? `Recording… ${left} s` : phase === "loading" ? "Getting ready…" : "Making the GIF…";
-      } });
-    setNotice(`GIF ready: ${gifSize(blob.size)}.`);
-    button.focus({ preventScroll: true });   // so closing the dialog brings focus back here
-    showGifDialog(blob, name);
-  } catch (err) {
-    setNotice(`The GIF could not be made: ${err.message || err}`);
+    while (performance.now() - start < seconds * 1000 && !shouldStop()) {
+      const t = performance.now();
+      try { await frame(); } catch (err) { if (!failed++) console.warn("Video: a frame could not be drawn and was skipped", err); }
+      await gifSleep(1000 / VIDEO_FPS - (performance.now() - t));
+    }
   } finally {
-    gifRecording = false;
+    if (recorder.state !== "inactive") recorder.stop();
+  }
+  await ended;
+  for (const track of stream.getTracks()) track.stop();
+  if (!chunks.length) throw new Error("the browser wrote no video");
+  return { blob: new Blob(chunks, { type: format.type.split(";")[0] }), ext: format.ext, duration: (performance.now() - start) / 1000 };
+}
+
+// ---- Record button and its menu (length and format) -------------------------------------------------------------
+const recordMenu = $("record-menu");
+function recordMenuHtml() {
+  const choice = (key, value, label, on) => `<button type="button" data-record-${key}="${value}" aria-pressed="${on}">${label}</button>`;
+  return `<p class="group-label">Length</p><div class="choices">${RECORD_LENGTHS.map(([n, label]) => choice("seconds", n, label, n === recordSettings.seconds)).join("")}</div>
+    <p class="group-label">Format</p><div class="choices">${RECORD_FORMATS.map(([f, label]) => choice("format", f, label, f === recordSettings.format)).join("")}</div>
+    <p class="hint">${recordSettings.format === "video"
+      ? "HD video: as sharp as your screen (up to 1920 px wide), 30 frames a second, MP4 where the browser can (else WebM), with a caption saying what it shows."
+      : "GIF: small and loops, but only 256 colours and 720 px wide; the 3D and wave views turn while it records."} Click Record again to stop early.</p>`;
+}
+function showRecordMenu(open) {
+  recordMenu.hidden = !open;
+  $("record-menu-button").setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  recordMenu.innerHTML = recordMenuHtml();
+  recordMenu.style.left = "0px";   // then nudged back inside the window on a narrow screen
+  const box = recordMenu.getBoundingClientRect(), right = document.documentElement.clientWidth - 8;
+  recordMenu.style.left = `${Math.max(8 - box.left, Math.min(0, right - box.right))}px`;
+}
+recordMenu.addEventListener("click", e => {
+  const length = e.target.closest?.("[data-record-seconds]"), format = e.target.closest?.("[data-record-format]");
+  if (length) recordSettings.seconds = +length.dataset.recordSeconds;
+  else if (format) recordSettings.format = format.dataset.recordFormat;
+  else return;
+  try { localStorage.setItem("qsa-record", JSON.stringify(recordSettings)); } catch { /* not kept */ }
+  const key = length ? `[data-record-seconds="${recordSettings.seconds}"]` : `[data-record-format="${recordSettings.format}"]`;
+  recordMenu.innerHTML = recordMenuHtml();
+  recordMenu.querySelector(key)?.focus();
+  if (!recording) $("gif").querySelector(".gif-label").textContent = recordLabel();
+});
+$("record-menu-button").addEventListener("click", e => { e.stopPropagation(); showShotMenu(false); showSummaryMenu(false); showRecordMenu(recordMenu.hidden); });
+document.addEventListener("click", e => { if (!recordMenu.hidden && !e.target.closest?.("#record-group")) showRecordMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !recordMenu.hidden) showRecordMenu(false); });
+const recordText = document.querySelector?.("#gif .gif-label");
+if (recordText) recordText.textContent = recordLabel();
+
+let recording = null;   // { stop } while recording
+async function recordView() {
+  if (recording) { recording.stop = true; return; }   // clicked again: stop now
+  const session = recording = { stop: false }, settings = { ...recordSettings }, gif = settings.format === "gif";
+  const seconds = settings.seconds || RECORD_MAX, time = new Date();
+  const button = $("gif"), label = button.querySelector(".gif-label"), plot = svg.node().parentNode;
+  let started = performance.now(), ticker = 0;
+  const tick = () => { label.textContent = `Stop · ${clockText((performance.now() - started) / 1000)}${settings.seconds ? ` / ${clockText(settings.seconds)}` : ""}`; };
+  const go = () => {
+    started = performance.now();
+    clearInterval(ticker);
+    ticker = setInterval(tick, 250);
+    tick();
+    setNotice(`Recording ${settings.seconds ? `for ${clockText(settings.seconds)}` : "until you click Stop"}: click, highlight, zoom or turn the view now.`);
+  };
+  showRecordMenu(false);
+  if (gif && view3d.on) view3d.turn(true);     // in a GIF the 3D tree and the waves make a full turn every 5 seconds
+  if (gif && viewWave.on) viewWave.turn(true);
+  button.classList.add("recording");
+  button.setAttribute("aria-pressed", "true");
+  plot.classList.add("gif-live");
+  label.textContent = "Getting ready…";
+  try {
+    let blob, name, meta = {};
+    if (gif) {
+      const { box } = gifView();
+      blob = await recordGif({ seconds, width: box.width, height: box.height, shouldStop: () => session.stop,
+        drawFrame: (ctx, w, h) => gifView().drawFrame(ctx, w, h),
+        onTick: (left, phase) => {
+          if (phase === "recording" && !ticker) go();
+          else if (phase === "encoding") { clearInterval(ticker); label.textContent = "Making the GIF…"; }
+        } });
+      name = gifName(time);
+    } else {
+      const video = await recordVideo({ seconds, shouldStop: () => session.stop, onStart: go });
+      clearInterval(ticker);
+      label.textContent = "Finishing…";
+      ({ blob } = video);
+      name = videoName(time, video.ext);
+      meta = video;
+    }
+    setNotice(`${gif ? "GIF" : "Video"} ready: ${gifSize(blob.size)}.`);
+    button.focus({ preventScroll: true });   // so closing the dialog brings focus back here
+    showRecordingDialog(blob, name, gif ? "gif" : "video", meta);
+  } catch (err) {
+    setNotice(`The recording could not be made: ${err.message || err}`);
+  } finally {
+    clearInterval(ticker);
+    recording = null;
     if (view3d.on) view3d.turn(false);
+    if (viewWave.on) viewWave.turn(false);
     button.classList.remove("recording");
-    button.removeAttribute("aria-disabled");
+    button.removeAttribute("aria-pressed");
     plot.classList.remove("gif-live");
-    label.textContent = "Record GIF";
+    label.textContent = recordLabel();
   }
 }
-$("gif")?.addEventListener("click", recordViewGif);
+$("gif")?.addEventListener("click", recordView);
+
+// ---- Wave view: the tree as a landscape of waves ------------------------------------------------------------------
+// The same nodes, numbers, rings and clicks as the flower, laid flat and without the Center. Every layer is a band of
+// rows, and each band lies in front of the one before, nearer the viewer: the Subjects in a block at the back (L1),
+// then L2 statements, L3 words, L4 letters. A branch's children fill a block of rows straight in front of it, in
+// order, row by row. Every node stands at the height of its item digit (1–9), so each row of digits reads as a wave,
+// and a surface of glowing dots runs through them. Where a band is crowded, a block that cannot stand straight in
+// front of its parent goes as near as it can, sideways or further back, so the band grows deeper instead of
+// endlessly wide. waveLayout() is the layout alone (no three.js); viewWave draws it.
+const WAVE_SP = 44;                  // distance between neighbours in a row, and between rows
+const WAVE_BAND_GAP = 150;           // open ground between one layer's band and the next
+const WAVE_HEIGHT = 18;              // one digit step: digit 9 stands 162 high
+// A block of n children: about four times as wide as deep, at least 16 across (or all of them).
+const waveColumns = n => Math.min(n, Math.max(16, Math.ceil(Math.sqrt(n * 4))));
+// Places blocks { c (the parent's x), cols, rows } in one band, in order. On a grid of half steps, each block goes
+// where the distance it moves sideways plus the distance it sits back (behind the blocks already placed there, with
+// half a step and one empty row between blocks) is least. Sets each block's left edge x0 and first row; returns the
+// number of rows the band uses.
+function packBand(blocks) {
+  const u = WAVE_SP / 2, want = blocks.map(b => Math.round(b.c / u - b.cols));
+  const room = total(blocks, b => 2 * b.cols + 1) + 2 * total(blocks, b => b.rows + 1) + 2;
+  const base = Math.min(...want) - room, top = new Int32Array(Math.max(...want) - base + room + 2 * Math.max(...blocks.map(b => b.cols)) + 2);
+  let rows = 0;
+  blocks.forEach((b, i) => {
+    const w = 2 * b.cols + 1;   // its columns and the half step after them
+    let best = Infinity, at = 0, row = 0;
+    for (let k = 0; ; k++) {
+      const off = k % 2 ? (k + 1) / 2 : -k / 2;   // 0, 1, -1, 2, -2, …
+      if (Math.abs(off) * u >= best) break;
+      const x = want[i] + off - base;
+      let r = 0;
+      for (let j = x; j < x + w; j++) if (top[j] > r) r = top[j];
+      const cost = r * WAVE_SP + Math.abs(off) * u;
+      if (cost < best) { best = cost; at = x; row = r; }
+    }
+    b.x0 = (at + base) * u;
+    b.row = row;
+    for (let j = at; j < at + w; j++) top[j] = row + b.rows + 1;
+    rows = Math.max(rows, row + b.rows);
+  });
+  return rows;
+}
+// Every node in view except the Center, each with its place: wx across, wz towards the viewer, wy its height. Also one
+// band per level (the extent of its rows), for the level names.
+function waveLayout() {
+  const list = [], bands = [];
+  let parents = [center], z0 = 0;
+  while (parents.length) {
+    const blocks = parents.map(p => {
+      const kids = p === center ? p.children : shown(p), cols = waveColumns(kids.length);
+      return { kids, cols, rows: Math.ceil(kids.length / cols), c: p === center ? 0 : p.wx, z: p === center ? 0 : p.wz };
+    }).filter(b => b.kids.length).sort((a, b) => a.c - b.c || a.z - b.z);
+    if (!blocks.length) break;
+    const rows = packBand(blocks);
+    for (const b of blocks) {
+      b.kids.forEach((k, i) => { k.wx = b.x0 + (i % b.cols + 0.5) * WAVE_SP; k.wz = z0 + (b.row + Math.floor(i / b.cols)) * WAVE_SP; });
+      list.push(...b.kids);
+    }
+    const z1 = z0 + (rows - 1) * WAVE_SP;
+    bands.push({ level: LEVEL[blocks[0].kids[0].kind], z0, z1, x0: Math.min(...blocks.map(b => b.x0)),
+                 x1: Math.max(...blocks.map(b => b.x0 + b.cols * WAVE_SP)) });
+    parents = blocks.flatMap(b => b.kids.filter(isOpen));
+    z0 = z1 + WAVE_BAND_GAP;
+  }
+  if (inverse) {   // Reverse ring direction: mirrored, so the Subjects run from right to left
+    for (const d of list) d.wx = -d.wx;
+    for (const b of bands) [b.x0, b.x1] = [-b.x1, -b.x0];
+  }
+  for (const d of list) d.wy = d.digit * WAVE_HEIGHT;
+  return { list, bands };
+}
+
+// The wave view, drawn with three.js like the 3D view (which it never changes): each node is one square facing the
+// camera whose shader draws the sphere, its outline, the red and purple rings and its two digits; a pin drops from
+// each node to the ground; faint lines join children to their parent; each node's number (a letter: its glyph) floats
+// above it; and the ground is a sheet of glowing dots whose height runs smoothly through the nodes' digits. Every
+// change ripples out from where it happened: a point at distance s starts moving s / speed seconds later and takes
+// DUR seconds, so an opened layer flows out of its parent and a closed one sinks back into it. Back (or Backspace)
+// folds the open layer on the selected node's path into its parent, and the path along the bottom goes straight back
+// to any layer above.
+const viewWave = (() => {
+  const TURN_MS = 5000;              // turn(): one full turn every 5 seconds, so a 5-second GIF loops
+  const CLICK_SLOP = 5;              // a press that moves further than this (px) is a drag, not a click
+  const DUR = 0.6;                   // seconds each node, line and patch of ground takes to move to its new place
+  const RISE = 0.9;                  // a change reaches the farthest point within this many seconds
+  const MAX_EXITS = 4000;            // closed nodes that sink back into their parent; past this they simply go
+  const MAX_DOTS = 360000;           // the ground's dots, at most
+  const SIGMA = 0.7 * WAVE_SP;       // how far one node's height spreads into the ground: the ground rolls smoothly
+  const TEXT_MAX = 20000;            // digits and numbers show while no more nodes than this are drawn
+  const FONT_SIZE = { surah: 12, verse: 11, word: 10, letter: 10 };   // the flower's digit sizes
+  const LABEL_SIZE = { surah: 16, verse: 14, word: 13, letter: 20 };  // a node's number (or letter) above it
+  const VIEW = [-0.22, 0.72, 1];     // first view: from the front, a little from the left, about 35° above the ground
+  // Its own colours, light on a dark ground whatever the page's theme; the level colours are the page's, brightened.
+  const COLORS = ["#050f14", "#effbfc", "#b7e6ec", "#04141a", "#ff5d5d", "#b996ff", "#4aa3ff", "#ff8a4d", "#33d69f", "#ffd54f",
+    null, null, null, null, "#5fe6ee", "#ffffff"];
+  const BG = 0, INK = 1, INK2 = 2, DARK = 3, RED = 4, PURPLE = 5, CYAN = 14, TRACE = 15;
+  const HUE = { surah: 6, verse: 7, word: 8, letter: 9 };   // + 4: the same hue, dimmed on the dark ground (closed)
+  const BAND_NAMES = ["", "L1 · Subject", "L2 · Statement", "L3 · Word", "L4 · Letter"];
+  const LINE = [["position", 3], ["aFrom", 3], ["aLine", 2], ["aHue", 1]];   // a line vertex: position is where it goes
+
+  const STAGE = `
+    uniform float uElapsed;
+    uniform float uSpeed;
+    uniform vec2 uFocus;
+    float stage(vec3 to) {
+      float t = clamp((uElapsed - length(to.xz - uFocus) / uSpeed) / ${DUR.toFixed(3)}, 0.0, 1.0);
+      return t * t * (3.0 - 2.0 * t);
+    }`;
+  const NODE_VERTEX = `${STAGE}
+    attribute vec3 aFrom;
+    attribute vec3 aTo;
+    attribute float aExit;   // 1: the node is leaving, shrinking into its parent
+    attribute vec4 aShape;   // radius, font size, outline width, rings: red 0 / 1 / 2 (strong), + 4 for purple
+    attribute vec4 aPaint;   // palette entries: fill, outline, item digit, count weight
+    attribute vec2 aGlyph;   // item digit and count weight to print; -1 prints nothing
+    uniform vec3 uPalette[16];
+    uniform float uPixel;
+    varying vec4 vA;
+    varying vec4 vB;
+    varying vec2 vG;
+    varying vec3 vFill;
+    varying vec3 vLine;
+    varying vec3 vInk;
+    varying vec3 vInk2;
+    void main() {
+      float e = stage(aTo), k = aExit > 0.5 ? 1.0 - e : 1.0, r = aShape.x * k;
+      vec4 c = modelViewMatrix * vec4(mix(aFrom, aTo, e), 1.0);
+      float d = length(c.xyz);
+      if (r < 0.05 || d <= r) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }
+      float ext = r + max(11.0, 10.0 * uPixel * max(-c.z, 0.0));
+      vec3 p = (c.xyz + vec3(position.xy * ext, 0.0)) * ((d - r) / d);
+      gl_Position = projectionMatrix * vec4(p, 1.0);
+      float purple = floor(aShape.w / 4.0 + 0.01);
+      vA = vec4(position.xy * ext, r, aShape.y * k);
+      vB = vec4(aShape.z, aShape.w - 4.0 * purple, purple, aGlyph.y < 0.0 ? 1.0 : 0.0);
+      vG = aGlyph;
+      vFill = uPalette[int(aPaint.x)];
+      vLine = uPalette[int(aPaint.y)];
+      vInk = uPalette[int(aPaint.z)];
+      vInk2 = uPalette[int(aPaint.w)];
+    }`;
+  const NODE_FRAGMENT = `
+    uniform sampler2D uAtlas;
+    uniform float uAtlasH;
+    uniform vec3 uRed;
+    uniform vec3 uPurple;
+    uniform float uRatio;
+    varying vec4 vA;
+    varying vec4 vB;
+    varying vec2 vG;
+    varying vec3 vFill;
+    varying vec3 vLine;
+    varying vec3 vInk;
+    varying vec3 vInk2;
+    const vec3 LIGHT = vec3(-0.36, 0.48, 0.8);
+    const vec3 HALF = vec3(-0.19, 0.25, 0.95);
+    float glyph(vec2 q, float digit, float row) {
+      vec2 cell = vec2(32.0, 48.0) + q * 44.0, inside = clamp(cell, 1.0, 63.0);
+      float a = texture2D(uAtlas, vec2((max(digit, 0.0) * 64.0 + inside.x) / 1024.0, 1.0 - (row * 64.0 + inside.y) / uAtlasH)).a;
+      return digit < 0.0 || cell != inside ? 0.0 : a;
+    }
+    void main() {
+      vec2 p = vA.xy;
+      float r = vA.z, f = vA.w, rho = length(p);
+      float h = 0.5 * max(fwidth(p.x), 1e-4);
+      float px = 2.0 * h * uRatio;
+      float line = max(vB.x, px);
+      float disc = 1.0 - smoothstep(r + 0.5 * line - h, r + 0.5 * line + h, rho);
+      float redWidth = max(vB.y > 1.5 ? 1.5 : 1.0, px);
+      float red = step(0.5, vB.y) * (1.0 - smoothstep(redWidth - h, redWidth + h, abs(rho - r - max(4.0, 3.5 * px))));
+      float purpleWidth = max(1.5, 1.25 * px);
+      float purple = vB.z * (1.0 - smoothstep(purpleWidth - h, purpleWidth + h, abs(rho - r - max(8.0, 7.5 * px))));
+      vec2 s = p / r;
+      vec3 n = vec3(s, sqrt(max(0.0, 1.0 - dot(s, s))));
+      float light = 0.72 + 0.34 * max(dot(n, LIGHT), 0.0);
+      float shine = 0.2 * pow(max(dot(n, HALF), 0.0), 40.0);
+      float edge = smoothstep(r - 0.5 * line - h, r - 0.5 * line + h, rho);
+      vec3 col = mix(vFill, vLine, edge) * light + shine;
+      vec2 q = vec2(p.x, -p.y) / f;
+      float digit = glyph(q - vec2(0.0, vB.w > 0.5 ? 0.35 : -0.12), vG.x, 0.0);
+      float weight = glyph((q - vec2(0.0, 0.714)) / 0.68, vG.y, 1.0);
+      float readable = smoothstep(4.0, 7.0, f / (2.0 * h));
+      col = mix(col, vInk, digit * readable);
+      col = mix(col, vInk2, weight * readable);
+      float alpha = max(disc, max(red, purple));
+      if (alpha < 0.02) discard;
+      gl_FragColor = vec4(mix(red >= purple ? uRed : uPurple, clamp(col, 0.0, 1.0), disc), alpha);
+    }`;
+  // Pins, links and the traced path: one vertex at a node (aLine.x 1) or down on the ground below it (0).
+  const LINE_VERTEX = `${STAGE}
+    attribute vec3 aFrom;
+    attribute vec2 aLine;    // x: 1 at the node, 0 on the ground; y: 1 while the node is leaving
+    attribute float aHue;
+    uniform vec3 uPalette[16];
+    uniform float uAlpha;
+    uniform float uGround;   // how strongly the ground end shows, against the node end
+    uniform vec2 uFog;
+    varying vec4 vColor;
+    void main() {
+      float e = stage(position);
+      vec3 p = mix(aFrom, position, e);
+      p.y *= aLine.x;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      float fog = 1.0 - 0.85 * smoothstep(uFog.x, uFog.y, -mv.z);
+      vColor = vec4(uPalette[int(aHue)], uAlpha * fog * mix(uGround, 1.0, aLine.x) * (aLine.y > 0.5 ? 1.0 - e : 1.0));
+      gl_Position = projectionMatrix * mv;
+    }`;
+  const LINE_FRAGMENT = `
+    varying vec4 vColor;
+    void main() { gl_FragColor = vColor; }`;
+  // The ground: one dot per point of a regular grid, at the height the nodes around it give it, brighter the higher it
+  // is. A change sends a ripple out from where it happened, and (unless the system asks for less motion) the ground
+  // swells gently.
+  const GROUND_VERTEX = `${STAGE}
+    attribute vec2 aHeight;  // the height before the change and after it
+    uniform float uTime;
+    uniform float uSwell;
+    uniform float uCrest;
+    uniform float uTotal;    // seconds the change takes to reach everything
+    uniform float uDot;      // a dot's size, in world units
+    uniform float uPixel;
+    uniform float uRatio;
+    uniform float uTop;      // the height of digit 9
+    uniform vec2 uFog;
+    varying float vBright;
+    varying float vAlpha;
+    void main() {
+      float h = mix(aHeight.x, aHeight.y, stage(position));
+      float s = length(position.xz - uFocus) - uElapsed * uSpeed;
+      float crest = uCrest * exp(-s * s / 19600.0) * (1.0 - clamp(uElapsed / uTotal, 0.0, 1.0));
+      float swell = uSwell * (sin(position.x * 0.012 + uTime * 1.3) + sin(position.z * 0.017 - uTime * 1.05 + sin(position.x * 0.004)));
+      vec4 mv = modelViewMatrix * vec4(position.x, h + crest + swell, position.z, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float depth = max(-mv.z, 1e-3), px = uDot / (uPixel * depth);
+      gl_PointSize = clamp(px, 1.25, 3.5) * uRatio;
+      vBright = 0.14 + 1.0 * clamp(h / uTop, 0.0, 1.0) + crest / 45.0;
+      vAlpha = (1.0 - 0.9 * smoothstep(uFog.x, uFog.y, depth)) * clamp(px * px / 1.6, 0.06, 1.0);
+    }`;
+  const GROUND_FRAGMENT = `
+    uniform vec3 uColor;
+    varying float vBright;
+    varying float vAlpha;
+    void main() {
+      float a = (1.0 - smoothstep(0.18, 0.5, length(gl_PointCoord - 0.5))) * vAlpha;
+      if (a < 0.01) discard;
+      gl_FragColor = vec4(uColor * vBright, a);
+    }`;
+  // A node's number above it, one square per character facing the camera; it fades out where it would be too small.
+  const LABEL_VERTEX = `${STAGE}
+    attribute vec3 aFrom;
+    attribute vec3 aTo;
+    attribute vec4 aChar;    // atlas cell, place in the label (characters from its middle), size, lift above the node
+    uniform float uPixel;
+    uniform float uAtlasH;
+    varying vec2 vUv;
+    varying float vPx;
+    void main() {
+      float e = stage(aTo), s = aChar.z;
+      vec4 c = modelViewMatrix * vec4(mix(aFrom, aTo, e), 1.0);
+      vec3 p = c.xyz + vec3((aChar.y * 0.42 + position.x * 0.5) * s, aChar.w + (0.45 + position.y * 0.5) * s, 0.0);
+      gl_Position = projectionMatrix * vec4(p, 1.0);
+      float col = mod(aChar.x, 16.0), row = floor(aChar.x / 16.0 + 0.01);
+      vUv = vec2((col + 0.5 + position.x * 0.5) * 64.0 / 1024.0, 1.0 - (row + 0.5 - position.y * 0.5) * 64.0 / uAtlasH);
+      vPx = s / (uPixel * max(-c.z, 1e-3));
+    }`;
+  const LABEL_FRAGMENT = `
+    uniform sampler2D uAtlas;
+    uniform vec3 uInk;
+    varying vec2 vUv;
+    varying float vPx;
+    void main() {
+      float a = texture2D(uAtlas, vUv).a * smoothstep(10.0, 15.0, vPx);
+      if (a < 0.02) discard;
+      gl_FragColor = vec4(uInk, a);
+    }`;
+
+  let THREE = null, OrbitControls = null, loading = null;
+  let renderer = null, scene, camera, controls, ray, UP, shared, atlas = null, letterCell = new Map(), groundMaterial;
+  let canvas = null, host = null, nav = null, bandBox = null, raf = 0, dirty = false, wanted = false, still = false, lastDraw = 0;
+  let nodeBatch, groundBatch, pinBatch, linkBatch, traceBatch, labelBatch;
+  let nodes = [], count = 0, drawn = 0, index = new Map(), bands = [], ground = null, widths = new Float32Array(0);
+  let trans = { start: -1e9, fx: 0, fz: 0, speed: 1e4, total: 0 };
+  let flight = null, turning = false, turnStart = 0, turned = 0, reach = 1000, framed = 0;
+  let press = null, pointers = 0, hovered = -1, hoverNode = null, tipShown = false;
+  let pending = null, lastSelected = null, resizer = null;
+  // The camera tools: ＋ and − (a click steps, holding glides), All layers (zooms out to everything and back again), and
+  // 3D or 2D (from straight above, read like a map: dragging slides it instead of turning it).
+  let tools = null, glide = null, holdTimer = 0, overview = null, flat = false;
+  const TOP = [0, 1, 0.0015];        // 2D: looking straight down, the Subjects at the top of the screen
+  const api = { on: false, show, hide, update, fit, drawTo, turn, back, zoom: zoomStep };
+
+  async function load() {
+    if (THREE) return;
+    loading ??= Promise.all([import("three"), import("three/addons/controls/OrbitControls.js")])
+      .then(([three, orbit]) => { THREE = three; OrbitControls = orbit.OrbitControls; })
+      .catch(err => {
+        loading = null;
+        console.error(err);
+        throw new Error("The wave view could not load three.js. Check the internet connection, then reload the page and try again.");
+      });
+    await loading;
+  }
+
+  // Digits 0-9 (row 0 bold for the item digit, row 1 semibold for the count weight, as on the flower), then every
+  // letter written in the Quran, 16 to a row, for the letters' labels.
+  function makeAtlas() {
+    const letters = letterTotals().map(([c]) => c), rows = 2 + Math.ceil(letters.length / 16);
+    const strip = document.createElement("canvas");
+    strip.width = 1024;
+    strip.height = 2 ** Math.ceil(Math.log2(rows * 64));
+    const ctx = strip.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    for (const [row, weight] of [[0, 700], [1, 600]]) {
+      ctx.font = `${weight} 44px system-ui, -apple-system, "Segoe UI", sans-serif`;
+      for (let i = 0; i < 10; i++) ctx.fillText(String(i), i * 64 + 32, row * 64 + 48);
+    }
+    ctx.font = `600 40px "Geeza Pro", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif`;
+    letters.forEach((c, i) => ctx.fillText(c, (i % 16) * 64 + 32, (2 + Math.floor(i / 16)) * 64 + 44));
+    letterCell = new Map(letters.map((c, i) => [c, 32 + i]));
+    const texture = new THREE.CanvasTexture(strip);
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    return { texture, height: strip.height };
+  }
+
+  // A batch is one drawn object whose attributes are filled in place: instanced squares (nodes, labels) or plain
+  // vertices (lines, ground dots). Its buffers double when they run out of room.
+  function batch(instanced, specs, material, Kind) {
+    const b = { instanced, specs, cap: 0, arrays: {}, mesh: new Kind(new THREE.BufferGeometry(), material) };
+    b.mesh.frustumCulled = false;   // positions live in attributes three cannot see
+    ensure(b, 256);
+    scene.add(b.mesh);
+    return b;
+  }
+  function ensure(b, n) {
+    if (n <= b.cap) return false;
+    b.cap = Math.max(256, 2 ** Math.ceil(Math.log2(n)));
+    const geometry = b.instanced ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry();
+    if (b.instanced) {
+      const quad = new THREE.PlaneGeometry(2, 2);
+      geometry.setIndex(quad.getIndex());
+      geometry.setAttribute("position", quad.getAttribute("position"));
+    }
+    const Attribute = b.instanced ? THREE.InstancedBufferAttribute : THREE.BufferAttribute;
+    for (const [name, size] of b.specs) {
+      b.arrays[name] = new Float32Array(b.cap * size);
+      geometry.setAttribute(name, new Attribute(b.arrays[name], size).setUsage(THREE.DynamicDrawUsage));
+    }
+    b.mesh.geometry.dispose();
+    b.mesh.geometry = geometry;
+    return true;
+  }
+  function commit(b, n, names = b.specs.map(s => s[0])) {
+    for (const name of names) {
+      const attribute = b.mesh.geometry.getAttribute(name);
+      attribute.clearUpdateRanges();
+      attribute.addUpdateRange(0, Math.max(1, n) * attribute.itemSize);   // only the part in use goes to the GPU
+      attribute.needsUpdate = true;
+    }
+    if (b.instanced) b.mesh.geometry.instanceCount = n;
+    else b.mesh.geometry.setDrawRange(0, n);
+    dirty = true;
+  }
+  function lineAt(b, v, from, to, atNode, leaving, hue) {
+    const A = b.arrays;
+    A.aFrom.set(from, 3 * v);
+    A.position.set(to, 3 * v);
+    A.aLine[2 * v] = atNode ? 1 : 0;
+    A.aLine[2 * v + 1] = leaving ? 1 : 0;
+    A.aHue[v] = hue;
+  }
+
+  function init() {
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    } catch (err) {
+      console.error(err);
+      throw new Error("This browser or device cannot draw the wave view: WebGL is turned off or not available.");
+    }
+    renderer.sortObjects = false;   // drawn in the order added: the nodes (solid), then ground, lines and labels
+    canvas = renderer.domElement;
+    canvas.className = "view-wave";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "The tree as waves in 3D. Drag to turn, scroll or pinch to zoom, right-drag or two fingers to pan; click a node to open or close it.");
+    Object.assign(canvas.style, { position: "absolute", left: "0", top: "0", width: "100%", height: "100%", display: "block", cursor: "grab" });
+    const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+    const colors = COLORS.map(c => c && hex(c));
+    for (let i = 0; i < 4; i++) colors[10 + i] = colors[BG].map((b, j) => b + (colors[6 + i][j] - b) * 0.32);   // closed
+    UP = new THREE.Vector3(0, 1, 0);
+    ray = new THREE.Raycaster();
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(40, 1, 1, 10000);
+    renderer.setClearColor(new THREE.Color().setRGB(...colors[BG], THREE.SRGBColorSpace));
+    atlas = makeAtlas();
+    shared = { uElapsed: { value: 1e3 }, uSpeed: { value: 1e4 }, uFocus: { value: new THREE.Vector2() },
+               uPalette: { value: colors.map(c => new THREE.Vector3(...c)) }, uPixel: { value: 0.001 }, uRatio: { value: 1 },
+               uFog: { value: new THREE.Vector2(1e4, 2e4) }, uAtlas: { value: atlas.texture }, uAtlasH: { value: atlas.height } };
+    const vec = c => ({ value: new THREE.Vector3(...c) });
+    const lines = (alpha, groundEnd, depthTest = true) => new THREE.ShaderMaterial({
+      uniforms: { ...shared, uAlpha: { value: alpha }, uGround: { value: groundEnd } }, vertexShader: LINE_VERTEX,
+      fragmentShader: LINE_FRAGMENT, transparent: true, depthWrite: false, depthTest });
+    nodeBatch = batch(true, [["aFrom", 3], ["aTo", 3], ["aExit", 1], ["aShape", 4], ["aPaint", 4], ["aGlyph", 2]],
+      new THREE.ShaderMaterial({ uniforms: { ...shared, uRed: vec(colors[RED]), uPurple: vec(colors[PURPLE]) },
+        vertexShader: NODE_VERTEX, fragmentShader: NODE_FRAGMENT, extensions: { derivatives: true }, alphaToCoverage: true }), THREE.Mesh);
+    groundMaterial = new THREE.ShaderMaterial({
+      uniforms: { ...shared, uTime: { value: 0 }, uSwell: { value: 0 }, uCrest: { value: 0 }, uTotal: { value: 1 }, uDot: { value: 4 },
+                  uTop: { value: 9 * WAVE_HEIGHT }, uColor: vec(colors[CYAN]) },
+      vertexShader: GROUND_VERTEX, fragmentShader: GROUND_FRAGMENT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    groundBatch = batch(false, [["position", 3], ["aHeight", 2]], groundMaterial, THREE.Points);
+    linkBatch = batch(false, LINE, lines(0.2, 1), THREE.LineSegments);
+    pinBatch = batch(false, LINE, lines(0.55, 0.04), THREE.LineSegments);
+    traceBatch = batch(false, LINE, lines(0.95, 0.35, false), THREE.LineSegments);
+    labelBatch = batch(true, [["aFrom", 3], ["aTo", 3], ["aChar", 4]], new THREE.ShaderMaterial({
+      uniforms: { ...shared, uInk: vec(colors[INK2]) }, vertexShader: LABEL_VERTEX, fragmentShader: LABEL_FRAGMENT,
+      transparent: true, depthWrite: false }), THREE.Mesh);
+    // The layer path along the bottom (Back and the layers above the selected node), and the bands' names.
+    nav = document.createElement("div");
+    nav.className = "wave-nav";
+    nav.setAttribute("role", "navigation");
+    nav.setAttribute("aria-label", "Wave layers");
+    nav.innerHTML = `<button type="button" class="wave-back" title="Back one layer: fold the open layer into its parent (Backspace)">↑ Back</button><ol class="wave-crumbs"></ol><span class="wave-hint">Click a dot to open its layer · Back folds it in again</span>`;
+    nav.addEventListener("click", e => {
+      const button = e.target.closest?.("button");
+      if (!button) return;
+      if (button.classList.contains("wave-back")) back();
+      else if (button.dataset.crumb) back(button.dataset.crumb === "all" ? null : nodeById(+button.dataset.crumb));
+    });
+    tools = document.createElement("div");
+    tools.className = "wave-tools";
+    tools.setAttribute("role", "toolbar");
+    tools.setAttribute("aria-label", "Wave view camera");
+    tools.innerHTML = `<button type="button" class="zoom" data-tool="in" aria-label="Zoom in" title="Zoom in: click to step closer, hold to glide in (or press +)">+</button>`
+      + `<button type="button" class="zoom" data-tool="out" aria-label="Zoom out" title="Zoom out: click to step back, hold to glide out (or press −)">−</button>`
+      + `<button type="button" data-tool="all" aria-pressed="false" title="Zoom out to see every layer at once; click again to glide back where you were">All layers</button>`
+      + `<span class="pair" role="group" aria-label="Dimensions"><button type="button" data-tool="3d" aria-pressed="true" title="3D: the waves in depth; drag to turn them">3D</button>`
+      + `<button type="button" data-tool="2d" aria-pressed="false" title="2D: seen from straight above, read like a map; drag to slide it">2D</button></span>`;
+    tools.addEventListener("pointerdown", e => {
+      const button = e.target.closest?.('[data-tool="in"], [data-tool="out"]');
+      if (!button || e.button > 0) return;
+      e.preventDefault();
+      holdZoom(button.dataset.tool === "in" ? 1 : -1);
+    });
+    tools.addEventListener("click", e => {
+      const tool = e.target.closest?.("[data-tool]")?.dataset.tool;
+      if ((tool === "in" || tool === "out") && e.detail === 0) zoomStep(tool === "in" ? 1 : -1);   // from the keyboard
+      else if (tool === "all") toggleOverview();
+      else if (tool === "3d" || tool === "2d") setFlat(tool === "2d");
+    });
+    bandBox = document.createElement("div");
+    bandBox.setAttribute("aria-hidden", "true");
+    Object.assign(bandBox.style, { position: "absolute", inset: "0", overflow: "hidden", pointerEvents: "none" });
+  }
+
+  function makeControls() {
+    const target = controls ? controls.target.clone() : new THREE.Vector3();
+    controls = new OrbitControls(camera, canvas);
+    controls.target.copy(target);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.zoomToCursor = true;
+    controls.screenSpacePanning = false;     // right-drag slides over the ground
+    controls.maxPolarAngle = 0.48 * Math.PI; // never below the ground
+    controls.minDistance = 20;
+    controls.addEventListener("start", () => { flight = null; });
+  }
+
+  async function show(container) {
+    if (!container) throw new Error("There is no place to draw the wave view.");
+    wanted = true;
+    if (typeof WebGLRenderingContext === "undefined") throw new Error("This browser cannot draw the wave view: it has no WebGL.");
+    await load();
+    if (!wanted) return;
+    if (!renderer) init();
+    if (api.on && host === container) { fit(); return; }
+    if (api.on) detach();
+    host = container;
+    const flower = container.querySelector("svg");
+    flower ? flower.after(canvas, bandBox, nav, tools) : container.prepend(canvas, bandBox, nav, tools);
+    container.classList.add("wave-on");
+    makeControls();
+    applyFlat();
+    for (const [type, fn] of LISTENERS) canvas.addEventListener(type, fn, type === "wheel" ? { passive: true } : undefined);
+    if (typeof ResizeObserver === "function") (resizer = new ResizeObserver(() => { resize(); draw(); })).observe(container);
+    else addEventListener("resize", resize);
+    still = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    groundMaterial.uniforms.uSwell.value = still ? 0 : 1.6;
+    api.on = true;
+    resize();
+    // Everything rises from flat ground, rippling out from the middle of the Subjects.
+    nodes = []; count = drawn = 0; index = new Map(); ground = null; framed = 0; lastSelected = selectedNode; pending = { mode: "all" };
+    camera.position.fromArray(flat ? TOP : VIEW).normalize();
+    overview = null;
+    syncTools();
+    controls.target.set(0, 0, 0);
+    update();
+    raf = requestAnimationFrame(frame);
+  }
+  function detach() {
+    api.on = false;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    for (const [type, fn] of LISTENERS) canvas.removeEventListener(type, fn);
+    controls.dispose();
+    resizer?.disconnect();
+    removeEventListener("resize", resize);
+    setHover(-1);
+    press = null;
+    pointers = 0;
+    flight = null;
+    canvas.remove();
+    bandBox.remove();
+    nav.remove();
+    tools.remove();
+    host.classList.remove("wave-on");
+    holdZoom(0);
+    host = null;
+  }
+  function hide() {
+    wanted = false;
+    turning = false;
+    if (api.on) detach();
+  }
+  function resize() {
+    if (!host) return;
+    const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
+    renderer.setSize(w, h, false);
+    setRatio(Math.min(window.devicePixelRatio || 1, 2));
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    shared.uPixel.value = 2 * Math.tan(camera.fov * Math.PI / 360) / h;
+    dirty = true;
+  }
+  function setRatio(r) {
+    renderer.setPixelRatio(r);
+    shared.uRatio.value = r;
+  }
+
+  // The ground's grid over everything laid out (and well in front of it), and each point's height: the nodes' heights
+  // around it, each weighted by a bell of width SIGMA, fading to flat ground where no node is near.
+  function groundFor(list) {
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const d of list) { x0 = Math.min(x0, d.wx); x1 = Math.max(x1, d.wx); z0 = Math.min(z0, d.wz); z1 = Math.max(z1, d.wz); }
+    if (!list.length) { x0 = -600; x1 = 600; z0 = z1 = 0; }
+    const span = x1 - x0;
+    x0 -= 5 * WAVE_SP; x1 += 5 * WAVE_SP; z0 -= 4 * WAVE_SP;
+    z1 = Math.max(z1, z0 + 0.8 * span) + 5 * WAVE_SP;   // open ground in front, where layers will roll out
+    const g = Math.max(WAVE_SP / 4, Math.sqrt((x1 - x0) * (z1 - z0) / MAX_DOTS));
+    const gx0 = Math.floor(x0 / g) * g, gz0 = Math.floor(z0 / g) * g;
+    const cols = Math.ceil((x1 - gx0) / g) + 1, rows = Math.ceil((z1 - gz0) / g) + 1, n = cols * rows;
+    const sum = new Float32Array(n), weight = new Float32Array(n), height = new Float32Array(n);
+    const near = Math.ceil(3 * SIGMA / g), side = 2 * near + 1, bell = new Float32Array(side * side);
+    for (let j = 0; j < side; j++) for (let i = 0; i < side; i++)
+      bell[j * side + i] = Math.exp(-((i - near) ** 2 + (j - near) ** 2) * g * g / (2 * SIGMA * SIGMA));
+    for (const d of list) {
+      const ci = Math.round((d.wx - gx0) / g), cj = Math.round((d.wz - gz0) / g), h = d.wy;
+      for (let dj = -near; dj <= near; dj++) {
+        const j = cj + dj;
+        if (j < 0 || j >= rows) continue;
+        for (let di = -near; di <= near; di++) {
+          const i = ci + di;
+          if (i < 0 || i >= cols) continue;
+          const w = bell[(dj + near) * side + di + near];
+          sum[j * cols + i] += w * h;
+          weight[j * cols + i] += w;
+        }
+      }
+    }
+    for (let k = 0; k < n; k++) {
+      const w = weight[k];
+      if (w > 0.02) { const t = Math.min(1, (w - 0.02) / 0.43); height[k] = sum[k] / w * t * t * (3 - 2 * t); }
+    }
+    return { gx0, gz0, g, cols, rows, height, x1: gx0 + (cols - 1) * g, z1: gz0 + (rows - 1) * g };
+  }
+  // A height of the ground as it was drawn, between its grid points; 0 off its edge.
+  function sample(old, x, z) {
+    const fx = (x - old.gx0) / old.g, fz = (z - old.gz0) / old.g, i = Math.floor(fx), j = Math.floor(fz);
+    if (i < 0 || j < 0 || i >= old.cols - 1 || j >= old.rows - 1) return 0;
+    const tx = fx - i, tz = fz - j, k = j * old.cols + i, h = old.now;
+    return (h[k] * (1 - tx) + h[k + 1] * tx) * (1 - tz) + (h[k + old.cols] * (1 - tx) + h[k + old.cols + 1] * tx) * tz;
+  }
+
+  // Called by render() after every change: the new layout, animated from wherever everything is drawn right now.
+  function update() {
+    if (!api.on) return;
+    const now = performance.now(), elapsed = (now - trans.start) / 1000;
+    const stageAt = (x, z) => {
+      const t = Math.min(1, Math.max(0, (elapsed - Math.hypot(x - trans.fx, z - trans.fz) / trans.speed) / DUR));
+      return t * t * (3 - 2 * t);
+    };
+    // Where each node and each point of ground is drawn at this moment (also halfway through the last change).
+    const was = new Map(), N = nodeBatch.arrays;
+    for (let i = 0; i < count; i++) {
+      const e = stageAt(N.aTo[3 * i], N.aTo[3 * i + 2]);
+      was.set(nodes[i], [0, 1, 2].map(j => N.aFrom[3 * i + j] + (N.aTo[3 * i + j] - N.aFrom[3 * i + j]) * e));
+    }
+    let old = null;
+    if (ground) {
+      const P = groundBatch.arrays.position, H = groundBatch.arrays.aHeight, n = ground.cols * ground.rows, at = new Float32Array(n);
+      for (let k = 0; k < n; k++) at[k] = H[2 * k] + (H[2 * k + 1] - H[2 * k]) * stageAt(P[3 * k], P[3 * k + 2]);
+      old = { ...ground, now: at };
+    }
+
+    const laid = waveLayout(), list = laid.list, here = new Set(list);
+    bands = laid.bands;
+    // A node that left sinks into its nearest ancestor still in view, or into the ground where it stood.
+    const exits = [];
+    for (const [d, at] of was) {
+      if (here.has(d) || exits.length >= MAX_EXITS) continue;
+      let a = d.parent;
+      while (a && a !== center && !here.has(a)) a = a.parent;
+      exits.push([d, at, a && a !== center ? [a.wx, a.wy, a.wz] : [at[0], 0, at[2]]]);
+    }
+    // A node new in view flows out of its nearest ancestor that was drawn, or rises from the ground.
+    const from = list.map(d => {
+      if (was.has(d)) return was.get(d);
+      for (let a = d.parent; a && a !== center; a = a.parent) if (was.has(a)) return was.get(a);
+      return [d.wx, 0, d.wz];
+    });
+    let moved = exits.length > 0 || !ground;
+    for (let i = 0; i < list.length && !moved; i++)
+      moved = Math.abs(from[i][0] - list[i].wx) + Math.abs(from[i][1] - list[i].wy) + Math.abs(from[i][2] - list[i].wz) > 0.5;
+    nodes = list;
+    count = list.length;
+    drawn = count + exits.length;
+    index = new Map(list.map((d, i) => [d, i]));
+
+    // Where the camera goes, and where the ripple starts.
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const d of list) { x0 = Math.min(x0, d.wx); x1 = Math.max(x1, d.wx); z0 = Math.min(z0, d.wz); z1 = Math.max(z1, d.wz); }
+    const extent = list.length ? Math.hypot(x1 - x0, z1 - z0) / 2 + WAVE_SP : 0;
+    let focus = pending;
+    pending = null;
+    if (!focus && selectedNode !== lastSelected) focus = !selectedNode || selectedNode === center ? { mode: "all" } : { mode: "node", node: selectedNode };
+    lastSelected = selectedNode;
+    if (!focus && (!framed || extent > framed * 1.25 || extent < framed * 0.7)) focus = { mode: "all" };
+
+    // The ground: a new grid when what is laid out changed size, starting from the heights drawn now.
+    const next = groundFor(list), n = next.cols * next.rows;
+    const same = old && next.g === old.g && next.gx0 === old.gx0 && next.gz0 === old.gz0 && next.cols === old.cols && next.rows === old.rows;
+    const grown = ensure(groundBatch, n), G = groundBatch.arrays;
+    if (!same || grown) for (let j = 0, k = 0; j < next.rows; j++) for (let i = 0; i < next.cols; i++, k++) {
+      G.position[3 * k] = next.gx0 + i * next.g;
+      G.position[3 * k + 1] = 0;
+      G.position[3 * k + 2] = next.gz0 + j * next.g;
+    }
+    for (let k = 0; k < n; k++) {
+      G.aHeight[2 * k] = same ? old.now[k] : old ? sample(old, G.position[3 * k], G.position[3 * k + 2]) : 0;
+      G.aHeight[2 * k + 1] = next.height[k];
+    }
+    commit(groundBatch, n, !same || grown ? ["position", "aHeight"] : ["aHeight"]);
+    ground = next;
+    reach = Math.hypot(next.x1 - next.gx0, next.z1 - next.gz0);
+    groundMaterial.uniforms.uDot.value = Math.max(3.2, next.g * 0.3);
+
+    if (moved) {   // the ripple starts at the node it is about, or under the middle of the view
+      const node = focus && focus.node && index.has(focus.node) ? focus.node : null;
+      const fx = node ? node.wx : controls.target.x, fz = node ? node.wz : controls.target.z;
+      const far = Math.max(...[[next.gx0, next.gz0], [next.x1, next.gz0], [next.gx0, next.z1], [next.x1, next.z1]].map(([x, z]) => Math.hypot(x - fx, z - fz)));
+      const speed = Math.max(1200, far / RISE);
+      trans = { start: now, fx, fz, speed, total: far / speed + DUR };
+      shared.uFocus.value.set(fx, fz);
+      shared.uSpeed.value = speed;
+      groundMaterial.uniforms.uTotal.value = trans.total;
+      groundMaterial.uniforms.uCrest.value = still ? 0 : 24;
+    }
+
+    // Nodes: those in view, then those leaving.
+    ensure(nodeBatch, drawn);
+    const A = nodeBatch.arrays, path = search && search.path, text = count <= TEXT_MAX;
+    if (widths.length < drawn) widths = new Float32Array(nodeBatch.cap);
+    hovered = hoverNode && index.has(hoverNode) ? index.get(hoverNode) : -1;
+    if (hovered < 0) {
+      hoverNode = null;
+      canvas.style.cursor = "grab";
+      if (tipShown) { hideTip(); tipShown = false; }
+    }
+    const put = (i, d, f, t, leaving) => {
+      const kind = d.kind, open = !leaving && isOpen(d), strong = found.has(d), red = ringSet.has(d) || Boolean(path && path.has(d));
+      A.aFrom.set(f, 3 * i);
+      A.aTo.set(t, 3 * i);
+      A.aExit[i] = leaving ? 1 : 0;
+      widths[i] = strong ? 4 : 2.5;
+      A.aShape[4 * i] = RADIUS[kind];
+      A.aShape[4 * i + 1] = FONT_SIZE[kind];
+      A.aShape[4 * i + 2] = i === hovered ? 4 : widths[i];
+      A.aShape[4 * i + 3] = (strong ? 2 : red ? 1 : 0) + (wordRings.has(d) ? 4 : 0);
+      A.aPaint[4 * i] = open ? HUE[kind] : HUE[kind] + 4;
+      A.aPaint[4 * i + 1] = strong || red ? RED : HUE[kind];
+      A.aPaint[4 * i + 2] = open ? DARK : INK;
+      A.aPaint[4 * i + 3] = open ? DARK : INK2;
+      A.aGlyph[2 * i] = text ? d.digit : -1;
+      A.aGlyph[2 * i + 1] = text && hasCount(d) ? countWeight(d) : -1;
+    };
+    list.forEach((d, i) => put(i, d, from[i], [d.wx, d.wy, d.wz], false));
+    exits.forEach(([d, at, to], j) => put(count + j, d, at, to, true));
+    commit(nodeBatch, drawn);
+
+    // A pin from the ground up to every node, in its level's colour; a faint line from each child to its parent.
+    ensure(pinBatch, 2 * drawn);
+    for (let i = 0; i < drawn; i++) {
+      const f = A.aFrom.subarray(3 * i, 3 * i + 3), t = A.aTo.subarray(3 * i, 3 * i + 3), leaving = i >= count;
+      const hue = HUE[(leaving ? exits[i - count][0] : list[i]).kind];
+      lineAt(pinBatch, 2 * i, f, t, false, leaving, hue);
+      lineAt(pinBatch, 2 * i + 1, f, t, true, leaving, hue);
+    }
+    commit(pinBatch, 2 * drawn);
+    ensure(linkBatch, 2 * count);
+    let links = 0;
+    for (let i = 0; i < count; i++) {
+      const j = index.get(list[i].parent);
+      if (j === undefined) continue;
+      lineAt(linkBatch, 2 * links, A.aFrom.subarray(3 * j, 3 * j + 3), A.aTo.subarray(3 * j, 3 * j + 3), true, false, CYAN);
+      lineAt(linkBatch, 2 * links + 1, A.aFrom.subarray(3 * i, 3 * i + 3), A.aTo.subarray(3 * i, 3 * i + 3), true, false, CYAN);
+      links++;
+    }
+    commit(linkBatch, 2 * links);
+    linkBatch.mesh.material.uniforms.uAlpha.value = 0.22 * Math.max(0.08, Math.min(1, Math.sqrt(400 / Math.max(1, links))));   // fainter as they crowd
+    pinBatch.mesh.material.uniforms.uAlpha.value = 0.55 * Math.max(0.35, Math.min(1, Math.sqrt(3000 / Math.max(1, count))));
+
+    // Each node's number above it: the Subject's number, the statement's number, the word's place, the letter itself.
+    let chars = 0;
+    if (text) {
+      ensure(labelBatch, 3 * count + 3);
+      const L = labelBatch.arrays;
+      for (let i = 0; i < count; i++) {
+        const d = list[i], cells = d.kind === "letter" ? (letterCell.has(d.glyph) ? [letterCell.get(d.glyph)] : [])
+          : [...String(d.kind === "surah" ? d.n : d.kind === "verse" ? d.ayah : d.short)].map(Number);
+        cells.forEach((cell, c) => {
+          L.aFrom.set(A.aFrom.subarray(3 * i, 3 * i + 3), 3 * chars);
+          L.aTo.set(A.aTo.subarray(3 * i, 3 * i + 3), 3 * chars);
+          L.aChar.set([cell, c - (cells.length - 1) / 2, LABEL_SIZE[d.kind], RADIUS[d.kind] + 3], 4 * chars);
+          chars++;
+        });
+      }
+    }
+    commit(labelBatch, chars);
+
+    trace();
+    bandBox.innerHTML = bands.map(b => `<span class="wave-band" style="--wc: ${COLORS[HUE[CRIT_KINDS[b.level - 1]]]}">${BAND_NAMES[b.level]}</span>`).join("");
+    navigation();
+    if (focus) {
+      if (overview) { overview = null; syncTools(); }
+      const first = !framed;
+      frameOn(focusPoints(focus), !first);
+      if (focus.mode === "all" || first) framed = extent;
+    }
+    dirty = true;
+  }
+
+  // What the camera frames for a change: everything; the clicked level and those below it (a comparison opened its
+  // matches there); or one node with the layer it opened (or, closed, with its neighbours).
+  function focusPoints(focus) {
+    if (focus.mode === "all") return nodes;
+    if (focus.mode === "from") return nodes.filter(d => LEVEL[d.kind] >= focus.level);
+    const d = focus.node;
+    if (!index.has(d)) return nodes;
+    if (d.kind !== "letter" && isOpen(d)) return [d, ...shown(d).filter(k => index.has(k))];
+    const group = d.parent === center ? center.children : shown(d.parent), i = group.indexOf(d);
+    return d.kind === "surah" ? group.slice(Math.max(0, i - 12), i + 13) : group.filter(k => index.has(k));
+  }
+  // Keep the direction the camera looks from; aim at the middle of the points and step back until all of them show,
+  // pins and numbers included, but never closer than about ten neighbours across.
+  function frameOn(points, animate) {
+    if (!points.length || !camera) return;
+    const back = camera.position.clone().sub(controls.target);
+    if (back.lengthSq() < 1e-9) back.fromArray(VIEW);
+    back.normalize();
+    const right = new THREE.Vector3().crossVectors(UP, back);
+    right.lengthSq() < 1e-9 ? right.set(1, 0, 0) : right.normalize();
+    const up = new THREE.Vector3().crossVectors(back, right);
+    const lo = [Infinity, 0, Infinity], hi = [-Infinity, 0, -Infinity];
+    for (const d of points) {
+      lo[0] = Math.min(lo[0], d.wx); hi[0] = Math.max(hi[0], d.wx);
+      hi[1] = Math.max(hi[1], d.wy + 30);
+      lo[2] = Math.min(lo[2], d.wz); hi[2] = Math.max(hi[2], d.wz);
+    }
+    const target = new THREE.Vector3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2), v = new THREE.Vector3();
+    const tanY = Math.tan(camera.fov * Math.PI / 360), tanX = tanY * camera.aspect;
+    let distance = 5 * WAVE_SP / Math.min(tanX, tanY);
+    for (const d of points) for (const y of [0, d.wy + 30]) {
+      v.set(d.wx, y, d.wz).sub(target);
+      const depth = v.dot(back), r = 24;
+      distance = Math.max(distance, depth + (Math.abs(v.dot(right)) + r) / tanX, depth + (Math.abs(v.dot(up)) + r) / tanY);
+    }
+    const to = { position: target.clone().addScaledVector(back, distance * 1.04), target };
+    controls.maxDistance = Math.max(4000, 30 * reach);
+    if (animate) flight = { from: { position: camera.position.clone(), target: controls.target.clone() }, to, start: performance.now() };
+    else {
+      flight = null;
+      camera.position.copy(to.position);
+      controls.target.copy(target);
+    }
+    dirty = true;
+  }
+  function fit() {
+    if (!renderer || !api.on) return;
+    frameOn(nodes, true);
+  }
+
+  // The path back up: from the hovered node (or else the selected one) through every node above it to its Subject,
+  // each with its pin, drawn bright over everything.
+  function trace() {
+    const d = hoverNode || (selectedNode && index.has(selectedNode) ? selectedNode : null), A = nodeBatch.arrays;
+    const at = i => [A.aFrom.subarray(3 * i, 3 * i + 3), A.aTo.subarray(3 * i, 3 * i + 3)];
+    let v = 0;
+    for (let x = d; x && x !== center && index.has(x); x = x.parent) {
+      const [f, t] = at(index.get(x));
+      lineAt(traceBatch, v++, f, t, false, false, TRACE);
+      lineAt(traceBatch, v++, f, t, true, false, TRACE);
+      if (index.has(x.parent)) {
+        const [pf, pt] = at(index.get(x.parent));
+        lineAt(traceBatch, v++, pf, pt, true, false, TRACE);
+        lineAt(traceBatch, v++, f, t, true, false, TRACE);
+      }
+    }
+    commit(traceBatch, v);
+  }
+  // The layer path along the bottom: All Subjects › Subject › statement › word › letter, for the selected node.
+  const pathOf = d => { const out = []; for (; d && d !== center; d = d.parent) out.unshift(d); return out; };
+  function navigation() {
+    const path = pathOf(selectedNode);
+    nav.querySelector(".wave-back").disabled = !openNodes().length;
+    const crumb = (key, text, color, current) => `<li><button type="button" data-crumb="${key}" style="--wc: ${color}"${current ? ' aria-current="location"' : ""}>${esc(text)}</button></li>`;
+    nav.querySelector(".wave-crumbs").innerHTML = crumb("all", "All Subjects", "#dff7f9", !path.length)
+      + path.map((d, i) => crumb(d.id, d.kind === "surah" ? `Subject ${d.n}` : d.kind === "letter" && d.glyph ? `${d.label} ${d.glyph}` : d.label,
+        COLORS[HUE[d.kind]], i === path.length - 1)).join("");
+  }
+  // Back: with no target, the open layer on the selected node's path (or else the last layer opened) folds back into
+  // its parent; a node on the path: everything opened below it on the path folds in; null: back to all Subjects.
+  function back(target) {
+    if (!api.on) return;
+    const path = pathOf(selectedNode);
+    let to = null, all = false;
+    if (target === undefined) {
+      to = [...path].reverse().find(d => isOpen(d)) || openNodes().pop() || null;
+      if (!to) { setNotice("Nothing is open: click a dot to open its layer."); return; }
+      closeNode(to);
+    } else if (target === null) {
+      if (path[0] && isOpen(path[0])) closeNode(path[0]);
+      to = path[0] || null;
+      all = true;
+    } else {
+      const at = path.indexOf(target), below = at >= 0 ? path[at + 1] : null;
+      if (below && isOpen(below)) closeNode(below);
+      to = target;
+    }
+    found = new Set(to ? [to] : []);
+    if (to) showSelected(to);
+    pending = all || !to ? { mode: "all" } : { mode: "node", node: to };
+    notice = all || !to ? "Back to all Subjects." : `Back to ${locationOf(to)}.`;
+    render();
+  }
+
+  function placeBands() {
+    if (!host || !bandBox.children.length) return;
+    const w = host.clientWidth, h = host.clientHeight, v = new THREE.Vector3();
+    bands.forEach((b, i) => {
+      const label = bandBox.children[i], z = (b.z0 + b.z1) / 2;
+      if (!label) return;
+      const a = v.set(b.x0 - 0.6 * WAVE_SP, 0, z).project(camera).clone(), e = v.set(b.x1, 0, z).project(camera).clone();
+      const sx = p => (p.x + 1) / 2 * w, sy = p => (1 - p.y) / 2 * h, edge = label.offsetWidth + 10;
+      let x = sx(a), y = sy(a);
+      if (x < edge && sx(e) > x) { const t = Math.min(1, (edge - x) / (sx(e) - x)); y += (sy(e) - y) * t; x = edge; }
+      const inside = a.z > -1 && a.z < 1 && e.z > -1 && e.z < 1 && x < w && y > 8 && y < h - 8;
+      label.style.display = inside ? "" : "none";
+      label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-100%, -50%)`;
+    });
+  }
+
+  // Turning (for a GIF) and the camera's glide to a new frame, brought up to the present: both follow the clock.
+  const orbit = (position, target, angle) => position.sub(target).applyAxisAngle(UP, angle).add(target);
+  function advance() {
+    const now = performance.now();
+    let moved = false;
+    if (turning) {
+      const angle = 2 * Math.PI * (now - turnStart) / TURN_MS, step = angle - turned;
+      turned = angle;
+      orbit(camera.position, controls.target, step);
+      if (flight) for (const end of [flight.from, flight.to]) orbit(end.position, end.target, step);
+      moved = true;
+    }
+    if (glide) {   // holding ＋ or −: in or out smoothly, about a third closer (or further) each second
+      const dt = Math.min(0.1, (now - glide.last) / 1000), back = camera.position.clone().sub(controls.target);
+      glide.last = now;
+      back.setLength(Math.min(controls.maxDistance, Math.max(controls.minDistance, back.length() * Math.exp(-glide.dir * 1.3 * dt))));
+      camera.position.copy(controls.target).add(back);
+      moved = true;
+    }
+    if (flight) {
+      const t = Math.min(1, (now - flight.start) / (flight.ms || 800));
+      const e = flight.out ? 1 - (1 - t) ** 3 : t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      camera.position.lerpVectors(flight.from.position, flight.to.position, e);
+      controls.target.lerpVectors(flight.from.target, flight.to.target, e);
+      if (t === 1) flight = null;
+      moved = true;
+    }
+    return moved;
+  }
+  function draw() {
+    if (!renderer) return;
+    dirty = false;
+    const now = performance.now(), distance = camera.position.distanceTo(controls.target);
+    shared.uElapsed.value = Math.min(1e3, (now - trans.start) / 1000);
+    groundMaterial.uniforms.uTime.value = (now / 1000) % 3600;
+    shared.uFog.value.set(distance, distance + 1.2 * reach);
+    camera.near = Math.max(0.5, distance / 100);
+    camera.far = distance + 3 * reach;
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+    placeBands();
+    lastDraw = now;
+  }
+  function frame() {
+    raf = requestAnimationFrame(frame);
+    const now = performance.now(), moved = advance(), changing = (now - trans.start) / 1000 < trans.total + 0.05;
+    if (controls.update() || moved || changing || dirty || (!still && now - lastDraw > 33)) draw();
+  }
+  // Render now and draw it into a w x h 2D context, whole and undistorted (as the 3D view does, for screenshots and
+  // GIFs), sharper when the picture has more pixels than the view on screen.
+  function drawTo(ctx, w, h) {
+    if (!renderer) throw new Error("Open the wave view first.");
+    advance();
+    controls.update();
+    const size = renderer.getSize(new THREE.Vector2()), ratio = renderer.getPixelRatio();
+    const scale = Math.min(w / size.x, h / size.y), m = ctx.getTransform?.() ?? { a: 1, b: 0 };
+    const sharp = Math.min(scale * Math.hypot(m.a, m.b), Math.sqrt(6e6 / (size.x * size.y)),
+      Math.min(8192, renderer.capabilities.maxTextureSize) / Math.max(size.x, size.y));
+    const boost = sharp > ratio * 1.1;
+    if (boost) setRatio(sharp);
+    draw();
+    ctx.save();
+    ctx.fillStyle = COLORS[BG];
+    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(canvas, (w - size.x * scale) / 2, (h - size.y * scale) / 2, size.x * scale, size.y * scale);
+    ctx.restore();
+    if (boost) { setRatio(ratio); draw(); }
+  }
+  function turn(on) {
+    if (Boolean(on) === turning) return;
+    turning = Boolean(on);
+    turnStart = performance.now();
+    turned = 0;
+    dirty = true;
+  }
+
+  // ＋ / −: a step 40% closer (or further), gliding there; held down, it keeps gliding until let go.
+  const cameraNow = () => ({ position: camera.position.clone(), target: controls.target.clone() });
+  function zoomStep(dir) {
+    if (!api.on) return;
+    const target = controls.target.clone(), back = camera.position.clone().sub(target);
+    back.setLength(Math.min(controls.maxDistance, Math.max(controls.minDistance, back.length() * (dir > 0 ? 0.6 : 1 / 0.6))));
+    flight = { from: cameraNow(), to: { position: target.clone().add(back), target }, start: performance.now(), ms: 450, out: true };
+    dirty = true;
+  }
+  function holdZoom(dir) {
+    clearTimeout(holdTimer);
+    glide = null;
+    if (!dir) return;
+    zoomStep(dir);
+    holdTimer = setTimeout(() => { flight = null; glide = { dir, last: performance.now() }; }, 350);
+    const stop = () => {
+      holdZoom(0);
+      for (const type of ["pointerup", "pointercancel", "blur"]) removeEventListener(type, stop);
+    };
+    for (const type of ["pointerup", "pointercancel", "blur"]) addEventListener(type, stop);
+  }
+  // All layers: the whole landscape at once; pressed again, back to where the camera was.
+  function toggleOverview() {
+    if (!api.on) return;
+    if (overview) {
+      flight = { from: cameraNow(), to: overview, start: performance.now(), ms: 800 };
+      overview = null;
+    } else {
+      overview = cameraNow();
+      frameOn(nodes, true);
+    }
+    syncTools();
+    dirty = true;
+  }
+  // 3D or 2D: the camera glides between the tilted view and straight above, at the same distance; in 2D a drag slides
+  // the map, in 3D it turns the waves.
+  function applyFlat() {
+    controls.enableRotate = !flat;
+    controls.mouseButtons.LEFT = flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+    controls.touches.ONE = flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  }
+  function setFlat(on) {
+    if (!api.on || on === flat) return;
+    flat = on;
+    overview = null;
+    applyFlat();
+    const target = controls.target.clone(), distance = camera.position.distanceTo(target);
+    const to = target.clone().addScaledVector(new THREE.Vector3().fromArray(flat ? TOP : VIEW).normalize(), distance);
+    flight = { from: cameraNow(), to: { position: to, target }, start: performance.now(), ms: 700 };
+    setNotice(flat ? "2D: the waves seen from straight above, read like a map. Drag to slide, scroll or ＋ / − to zoom."
+      : "3D: drag to turn the waves, scroll or ＋ / − to zoom, right-drag to slide.");
+    syncTools();
+    dirty = true;
+  }
+  function syncTools() {
+    if (!tools) return;
+    for (const [tool, on] of [["all", Boolean(overview)], ["3d", !flat], ["2d", flat]])
+      tools.querySelector(`[data-tool="${tool}"]`).setAttribute("aria-pressed", String(on));
+  }
+
+  // The node under a point: the nearest sphere the pointer's ray passes through (with 4 px of slack), or failing that
+  // the one within 6 screen px, so far-off nodes can still be clicked.
+  function pick(clientX, clientY) {
+    const box = canvas.getBoundingClientRect(), T = nodeBatch.arrays.aTo;
+    if (!count || !box.width || !box.height) return -1;
+    camera.updateMatrixWorld();
+    ray.setFromCamera({ x: (clientX - box.left) / box.width * 2 - 1, y: (box.top - clientY) / box.height * 2 + 1 }, camera);
+    const o = ray.ray.origin, v = ray.ray.direction, perPx = 2 * Math.tan(camera.fov * Math.PI / 360) / box.height;
+    let best = -1, bestDepth = Infinity, near = -1, nearPx = 6;
+    for (let i = 0; i < count; i++) {
+      const x = T[3 * i] - o.x, y = T[3 * i + 1] - o.y, z = T[3 * i + 2] - o.z, t = x * v.x + y * v.y + z * v.z;
+      if (t <= 0) continue;
+      const off = x * x + y * y + z * z - t * t, r = RADIUS[nodes[i].kind] + 4;
+      if (off <= r * r) {
+        const depth = t - Math.sqrt(r * r - off);
+        if (depth < bestDepth) { bestDepth = depth; best = i; }
+      } else if (best < 0) {
+        const px = (Math.sqrt(off) - r) / (t * perPx);
+        if (px < nearPx) { nearPx = px; near = i; }
+      }
+    }
+    return best >= 0 ? best : near;
+  }
+  // The hovered node gets the flower's 4 px hover outline and its path back up lights.
+  function setHover(i) {
+    if (i !== hovered) {
+      const S = nodeBatch.arrays.aShape;
+      if (hovered >= 0 && hovered < count) S[4 * hovered + 2] = widths[hovered];
+      hovered = i;
+      hoverNode = i >= 0 ? nodes[i] : null;
+      if (i >= 0) S[4 * i + 2] = 4;
+      commit(nodeBatch, drawn, ["aShape"]);
+      trace();
+      canvas.style.cursor = i >= 0 ? "pointer" : "grab";
+    }
+    if (i < 0 && tipShown) { hideTip(); tipShown = false; }
+  }
+  function onPointerDown(e) {
+    pointers = e.isPrimary ? 1 : pointers + 1;
+    press = pointers === 1 && e.button === 0 ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
+    setHover(-1);
+    canvas.style.cursor = "grabbing";
+  }
+  function onPointerMove(e) {
+    if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > CLICK_SLOP) press = null;
+    if (e.pointerType !== "mouse" || e.buttons) return;
+    const i = pick(e.clientX, e.clientY);
+    if (i !== hovered) {
+      setHover(i);
+      if (i >= 0) { showTip(e, nodes[i]); tipShown = true; }
+    } else if (i >= 0) moveTip(e);
+  }
+  function onPointerUp(e) {
+    pointers = Math.max(0, pointers - 1);
+    canvas.style.cursor = "grab";
+    const p = press;
+    press = null;
+    if (!p || e.pointerId !== p.id) return;
+    const i = pick(e.clientX, e.clientY);
+    if (i < 0) return;
+    const d = nodes[i];
+    setHover(-1);
+    // The camera follows the click: a comparison frames the clicked level and below, where its matches opened;
+    // otherwise the node and the layer it opened.
+    pending = combinationEnabled ? { mode: "from", level: LEVEL[d.kind], node: d } : { mode: "node", node: d };
+    onClick(e, d);
+  }
+  function onPointerCancel() { pointers = Math.max(0, pointers - 1); press = null; canvas.style.cursor = "grab"; }
+  const LISTENERS = [["pointerdown", onPointerDown], ["pointermove", onPointerMove], ["pointerup", onPointerUp],
+    ["pointercancel", onPointerCancel], ["pointerleave", () => setHover(-1)], ["wheel", () => setHover(-1)]];
+
+  return api;
+})();
+// ---- Wave view button: beside the 3D view; only one of the two shows at a time ---------------------------------------
+async function setWaveView(on) {
+  const button = $("wave-toggle");
+  if (on === viewWave.on) return;
+  if (!on) {
+    viewWave.hide();
+    svg.style("visibility", null);
+    button.setAttribute("aria-pressed", "false");
+    return;
+  }
+  if (view3d.on) await setView3d(false);
+  button.disabled = true;
+  setNotice("Opening the wave view…");
+  try {
+    await viewWave.show(document.querySelector(".plot"));
+    if (!viewWave.on) return;
+    svg.style("visibility", "hidden");
+    button.setAttribute("aria-pressed", "true");
+    setNotice("Wave view: click a dot to roll out its next layer; Back (or Backspace) folds it in again. ＋ / − zoom (hold to glide), All layers shows everything, 2D reads it like a map.");
+  } catch (err) {
+    setNotice(err.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+$("wave-toggle").addEventListener("click", () => setWaveView(!viewWave.on).then(syncViewButtons));
+$("fit").addEventListener("click", () => { if (viewWave.on) viewWave.fit(); });
+document.addEventListener("keydown", e => {
+  if (!viewWave.on || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input, select, textarea, dialog, [contenteditable]")) return;
+  if (e.key === "Backspace") { e.preventDefault(); viewWave.back(); }
+  else if (e.key === "+" || e.key === "=") { e.preventDefault(); viewWave.zoom(1); }
+  else if (e.key === "-" || e.key === "_") { e.preventDefault(); viewWave.zoom(-1); }
+});
 
 fillSubjectOptions();
 $("chapter-filter").innerHTML += Array.from({length: 30}, (_, i) => `<option value="${i + 1}">Chapter ${i + 1}</option>`).join("");
